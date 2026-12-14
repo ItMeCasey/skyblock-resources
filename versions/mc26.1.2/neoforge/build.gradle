@@ -124,6 +124,8 @@ dependencies {
     runtimeOnly 'maven.modrinth:oh-the-trees-youll-grow:8bagmcj0'
     runtimeOnly 'maven.modrinth:ecologics:wMAgOvu9'
     runtimeOnly 'maven.modrinth:natures-spirit:fXzcxJN1'
+    runtimeOnly 'maven.modrinth:sophisticated-storage:TJ9zZeeW'
+    runtimeOnly 'maven.modrinth:sophisticated-core:oqN7VOWT'
     runtimeOnly 'maven.modrinth:occultism:DNhPZeT0'
     runtimeOnly 'maven.modrinth:modonomicon:PoZW527q'
     runtimeOnly 'maven.modrinth:curios:dRnRThvD'

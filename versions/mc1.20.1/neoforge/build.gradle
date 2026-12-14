@@ -154,6 +154,8 @@ dependencies {
     runtimeOnly fg.deobf('maven.modrinth:integrated-dynamics:Bx2Meo4e')
     runtimeOnly fg.deobf('maven.modrinth:common-capabilities:xyk3SeaC')
     runtimeOnly fg.deobf('maven.modrinth:forbidden-arcanus:1GswR5qC')
+    runtimeOnly fg.deobf('maven.modrinth:sophisticated-storage:i41v0lcg')
+    runtimeOnly fg.deobf('maven.modrinth:sophisticated-core:dhjpc9g6')
     runtimeOnly fg.deobf('maven.modrinth:valhelsia-core:eP3L8E7C')
 
     compileOnly fg.deobf('maven.modrinth:jei:6E4ps2ER')

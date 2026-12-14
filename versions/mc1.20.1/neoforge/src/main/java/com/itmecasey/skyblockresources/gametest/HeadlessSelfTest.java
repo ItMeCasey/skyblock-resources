@@ -86,12 +86,47 @@ public final class HeadlessSelfTest {
 			passed &= check(produce + " drops something", !grown.isEmpty(), grown);
 		}
 
+		passed &= checkSophisticatedStorage(level);
+
 		passed &= checkDropRecipes(level);
 
 		passed &= checkScripting(level);
 
 		LOGGER.info("SELFTEST {}", passed ? "PASSED" : "FAILED");
 		server.halt(false);
+	}
+
+	/** Generator output into Sophisticated Storage containers, through the same Transfer calls the generators use. Runs only when that mod is loaded. */
+	private static boolean checkSophisticatedStorage(ServerLevel level) {
+		if (!ModList.get().isLoaded("sophisticatedstorage")) {
+			LOGGER.info("SELFTEST skipped: sophisticatedstorage not loaded");
+			return true;
+		}
+		boolean all = true;
+		for (String id : new String[] { "sophisticatedstorage:chest", "sophisticatedstorage:barrel", "sophisticatedstorage:iron_chest", "sophisticatedstorage:netherite_chest" }) {
+			Block target = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(new net.minecraft.resources.ResourceLocation(id));
+			if (target == Blocks.AIR) {
+				LOGGER.info("SELFTEST sophisticatedstorage {}: FAIL (block missing)", id);
+				all = false;
+				continue;
+			}
+			BlockPos gen = new BlockPos(0, 110, 0);
+			BlockPos box = gen.east();
+			level.setBlock(gen, SkyblockResourcesModBlocks.WOODEN_GENERATOR.get().defaultBlockState(), 3);
+			level.setBlock(box, target.defaultBlockState(), 3);
+			((Container) level.getBlockEntity(gen)).setItem(0, new ItemStack(Items.DIRT, 40));
+			net.minecraftforge.items.IItemHandler src = com.itmecasey.skyblockresources.compat.Transfer.items(level, gen, net.minecraft.core.Direction.EAST);
+			net.minecraftforge.items.IItemHandler dst = com.itmecasey.skyblockresources.compat.Transfer.items(level, box, net.minecraft.core.Direction.WEST);
+			int moved = (src == null || dst == null) ? -1 : com.itmecasey.skyblockresources.compat.Transfer.moveItems(src, dst, 64, -1);
+			int inserted = dst == null ? -1 : com.itmecasey.skyblockresources.compat.Transfer.insert(dst, Items.COBBLESTONE, 100, -1);
+			boolean full = dst != null && !com.itmecasey.skyblockresources.compat.Transfer.isFull(dst);
+			boolean ok = moved == 40 && inserted == 100 && full;
+			LOGGER.info("SELFTEST sophisticatedstorage {}: handlers {}/{}, moved {}, inserted {}: {}", id, src != null, dst != null, moved, inserted, ok ? "ok" : "FAIL");
+			all &= ok;
+			level.setBlock(gen, Blocks.AIR.defaultBlockState(), 3);
+			level.setBlock(box, Blocks.AIR.defaultBlockState(), 3);
+		}
+		return all;
 	}
 
 	private static boolean checkUpgrade(ServerLevel level, Block from, Block to) {

@@ -1,5 +1,6 @@
 {
   "parent": "skyblock_resources:custom/iron_generator2",
+  "render_type": "minecraft:translucent",
   "textures": {
     "all": "minecraft:block/iron_block",
     "particle": "minecraft:block/iron_block",

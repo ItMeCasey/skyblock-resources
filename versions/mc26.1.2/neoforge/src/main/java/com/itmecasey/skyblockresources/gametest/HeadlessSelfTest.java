@@ -67,6 +67,8 @@ public final class HeadlessSelfTest {
 			passed &= check(produce + " drops something", !grown.isEmpty(), grown);
 		}
 
+		passed &= checkSophisticatedStorage(level);
+
 		passed &= checkDropRecipes(level);
 		passed &= checkPushConservesItems(level);
 
@@ -74,6 +76,61 @@ public final class HeadlessSelfTest {
 
 		LOGGER.info("SELFTEST {}", passed ? "PASSED" : "FAILED");
 		server.halt(false);
+	}
+
+	/** Generator output into Sophisticated Storage containers, through the same capability and transaction calls the generators use. Runs only when that mod is loaded. */
+	@SuppressWarnings("unchecked")
+	private static boolean checkSophisticatedStorage(ServerLevel level) {
+		if (!net.neoforged.fml.ModList.get().isLoaded("sophisticatedstorage")) {
+			LOGGER.info("SELFTEST skipped: sophisticatedstorage not loaded");
+			return true;
+		}
+		boolean all = true;
+		for (String id : new String[] { "sophisticatedstorage:chest", "sophisticatedstorage:barrel", "sophisticatedstorage:iron_chest", "sophisticatedstorage:netherite_chest" }) {
+			Block target = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(net.minecraft.resources.Identifier.parse(id));
+			if (target == Blocks.AIR) {
+				LOGGER.info("SELFTEST sophisticatedstorage {}: FAIL (block missing)", id);
+				all = false;
+				continue;
+			}
+			BlockPos gen = new BlockPos(0, 110, 0);
+			BlockPos box = gen.east();
+			level.setBlock(gen, SkyblockResourcesModBlocks.WOODEN_GENERATOR.get().defaultBlockState(), 3);
+			level.setBlock(box, target.defaultBlockState(), 3);
+			((Container) level.getBlockEntity(gen)).setItem(0, new ItemStack(Items.DIRT, 40));
+			var src = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, gen, net.minecraft.core.Direction.EAST);
+			var dst = level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, box, net.minecraft.core.Direction.WEST);
+			int moved = -1;
+			int inserted = -1;
+			if (src != null && dst != null) {
+				moved = 0;
+				try (var tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
+					for (int slot = 0; slot < src.size() && moved < 64; slot++) {
+						var resource = src.getResource(slot);
+						if (resource.isEmpty())
+							continue;
+						int extracted = (int) src.extract(slot, resource, 64 - moved, tx);
+						if (extracted > 0) {
+							int in = (int) dst.insert(resource, extracted, tx);
+							if (in < extracted)
+								src.insert(slot, resource, extracted - in, tx);
+							moved += in;
+						}
+					}
+					tx.commit();
+				}
+				try (var tx = net.neoforged.neoforge.transfer.transaction.Transaction.openRoot()) {
+					inserted = (int) dst.insert(net.neoforged.neoforge.transfer.item.ItemResource.of(Items.COBBLESTONE), 100, tx);
+					tx.commit();
+				}
+			}
+			boolean ok = moved == 40 && inserted == 100;
+			LOGGER.info("SELFTEST sophisticatedstorage {}: handlers {}/{}, moved {}, inserted {}: {}", id, src != null, dst != null, moved, inserted, ok ? "ok" : "FAIL");
+			all &= ok;
+			level.setBlock(gen, Blocks.AIR.defaultBlockState(), 3);
+			level.setBlock(box, Blocks.AIR.defaultBlockState(), 3);
+		}
+		return all;
 	}
 
 	private static boolean checkUpgrade(ServerLevel level, Block from, Block to) {

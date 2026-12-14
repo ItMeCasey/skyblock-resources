@@ -1,5 +1,6 @@
 {
   "parent": "skyblock_resources:custom/netherite_generator2",
+  "render_type": "minecraft:translucent",
   "textures": {
     "all": "minecraft:block/netherite_block",
     "particle": "minecraft:block/netherite_block",
