@@ -93,7 +93,7 @@ Notes on the 26.1.2 set (`common/`) versus the 1.20.1 builds:
 
 ## Checks
 
-- Real project: `cd versions/mc1.20.1/neoforge; JAVA_HOME=C:\Users\casey\tools\jdk-21 ./gradlew runGameTest` (port 8904): `SELFTEST PASSED`, `SELFTEST drop recipes: 123 tree, 261 crop, 0 + 0 without drops: ok`, 87 resource recipes, no `Parsing error loading recipe skyblock_resources` lines.
+- Real project: `cd versions/mc1.20.1/neoforge; JAVA_HOME=%USERPROFILE%\tools\jdk-21 ./gradlew runGameTest` (port 8904): `SELFTEST PASSED`, `SELFTEST drop recipes: 123 tree, 261 crop, 0 + 0 without drops: ok`, 87 resource recipes, no `Parsing error loading recipe skyblock_resources` lines.
 - Scratch copy of the NeoForge 1.20.1 project (port 8911) with Farmer's Delight, Ube's and Vintage Delight, Blueprint mods (Atmospheric, Environmental, Autumnity, Upgrade Aquatic), The Aether, The Undergarden, Regions Unexplored, Create, Botania, Deeper and Darker, Let's Do BloomingNature and Meadow, Blue Skies, AE2, Quark, Tinkers' Construct, Alex's Caves, Twilight Forest, Pam's Crops and Trees, plus the project's own test mods: `SELFTEST drop recipes: 594 tree, 690 crop, 0 + 0 without drops: ok`, 354 resource recipes, `SELFTEST PASSED`, no recipe parse errors from `skyblock_resources`.
 - Every generated file was checked by script: all ids exist in the scanned registry, all condition mods exist, no `minecraft:air`, no zero amounts, no empty drops, output equals the first drop.
 

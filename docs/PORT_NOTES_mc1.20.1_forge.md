@@ -5,7 +5,7 @@ Copied from `versions/mc1.20.1/neoforge`; data from `common/` through `tools/com
 
 ## Verified
 
-- `./gradlew jar` builds (with `JAVA_HOME=C:\Users\casey\tools\jdk-21` for Gradle).
+- `./gradlew jar` builds (with `JAVA_HOME=%USERPROFILE%\tools\jdk-21` for Gradle).
 - `./gradlew runGameTest` (from `versions/mc1.20.1/forge`) prints `SELFTEST PASSED`, the process exits with code 0 (about 2.5 minutes). 240 tree and 298 crop drop recipes without empty drops, 132 resource recipes, upgrades through `ItemStack.useOn`, and the Croptopia, Mystical Agriculture, Occultism and Nature's Spirit (sandy soil) checks ran for real (those mods are loaded).
 - The log has no recipe, tag, model or loot error from this mod. The only `RecipeManager` errors are the 9 `forbidden_arcanus:*` recipes (Forbidden Arcanus' own, same as on NeoForge). Two harmless lines: `server.properties` missing on the first run, and the game test server's NPE at shutdown (below).
 - Not run: client (`runClient`), overlays, models in game, JEI pages, Jade, SMWTI line, KubeJS scripts, a real dedicated server with players, a production (non-dev) Forge install.
