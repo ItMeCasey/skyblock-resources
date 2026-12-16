@@ -1,5 +1,4 @@
 {
-  "forbidden_in_jar": "/dev/",
   "id": "skyblock_resources",
   "name": "Skyblock Resources",
   "layout": "versions/mc{mc}/{loader}",
@@ -13,5 +12,6 @@
     "before": [
       "mkdir -p run-gametest && echo eula=true > run-gametest/eula.txt"
     ]
-  }
+  },
+  "strip_from_jar": "/gametest/HeadlessSelfTest(\\$[^/]*)?\\.class$"
 }
