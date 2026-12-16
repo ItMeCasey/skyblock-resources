@@ -1,11 +1,7 @@
 name: release
-
-# Push a tag such as v2026.11.1 to build all ten jars, publish a GitHub release and upload them to CurseForge.
-# The tag must match the version of the modules being released; builds with another version are skipped.
-# Needs the repository secret CURSEFORGE_TOKEN (a CurseForge upload API token).
 on:
   push:
-    tags: ['v*']
+    tags: ['v20*', '20*']
   workflow_dispatch:
     inputs:
       release_type:
@@ -14,119 +10,21 @@ on:
         options: [beta, alpha, release]
         default: beta
       publish:
-        description: Upload to CurseForge (off builds and attaches the jars to the run only)
+        description: Upload to CurseForge
         type: boolean
         default: false
-
+      dry_run:
+        description: Print the CurseForge upload plan, uploading nothing
+        type: boolean
+        default: false
 permissions:
   contents: write
-
 jobs:
-  plan:
-    runs-on: ubuntu-latest
-    outputs:
-      matrix: ${{ steps.plan.outputs.matrix }}
-      any: ${{ steps.plan.outputs.any }}
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-      - id: plan
-        run: python3 .github/scripts/plan_matrix.py release --tag "${GITHUB_REF_NAME}"
-  build:
-    needs: plan
-    if: needs.plan.outputs.any == 'true'
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
-    runs-on: ubuntu-latest
-    env:
-      IMC_MAVEN_USER: ${{ secrets.IMC_MAVEN_USER }}
-      IMC_MAVEN_PASSWORD: ${{ secrets.IMC_MAVEN_PASSWORD }}
-    defaults:
-      run:
-        working-directory: ${{ matrix.dir }}
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: ${{ matrix.java }}
-      - run: chmod +x gradlew
-      - run: ./gradlew build --no-daemon
-      - name: Headless self test
-        run: |
-          # The test server stops at the EULA prompt on a clean runner; accept it for the test server only.
-          mkdir -p run run-gametest
-          echo 'eula=true' | tee run/eula.txt run-gametest/eula.txt > /dev/null
-          timeout 900 ./gradlew runGameTest --no-daemon 2>&1 | tee selftest.log
-          grep -q "SELFTEST PASSED" selftest.log
-          ! grep -q "SELFTEST FAILED" selftest.log
-      - uses: actions/upload-artifact@v5
-        with:
-          name: jar-${{ matrix.module }}
-          path: ${{ matrix.dir }}/build/libs/*.jar
-          if-no-files-found: error
-
-  publish:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-      - uses: actions/download-artifact@v5
-        with:
-          path: artifacts
-          pattern: jar-*
-
-      - name: Check the version
-        id: version
-        run: |
-          # A release uploads only the builds whose own version equals the tag; unchanged builds are skipped.
-          versions=$(grep -h "^version = '" versions/*/*/build.gradle | sed "s/^version = '\(.*\)'/\1/" | sort -u)
-          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
-            version="${GITHUB_REF_NAME#v}"
-            if ! echo "$versions" | grep -qx "$version"; then echo "No module has version $version (found: $versions)"; exit 1; fi
-          else
-            version=$(echo "$versions" | sort -V | tail -n 1)
-          fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-
-      - name: Write the release notes
-        run: |
-          previous=$(git describe --tags --abbrev=0 --match 'v*' "${GITHUB_SHA}^" 2>/dev/null || true)
-          {
-            echo "Builds for Minecraft 26.3, 26.2, 26.1.2, 1.21.1 and 1.20.1 on Forge and NeoForge."
-            echo
-            echo "Guide: https://itmecasey.com/wiki/skyblock-resources/"
-            echo
-            echo "Changes:"
-            if [ -n "$previous" ]; then git log --no-merges --pretty='format:- %s' "$previous..${GITHUB_SHA}"; else git log --no-merges -n 20 --pretty='format:- %s'; fi
-            echo
-          } > notes.md
-          cat notes.md
-
-      - name: Collect the jars
-        run: python3 .github/scripts/publish_curseforge.py --artifacts artifacts --version "${{ steps.version.outputs.version }}" --collect dist
-
-      - name: GitHub release
-        if: github.ref_type == 'tag'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create "${GITHUB_REF_NAME}" dist/*.jar             --title "Skyblock Resources ${{ steps.version.outputs.version }}"             --notes-file notes.md             --prerelease
-
-      - name: Upload to CurseForge
-        if: github.ref_type == 'tag' || inputs.publish
-        env:
-          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
-        run: |
-          python3 .github/scripts/publish_curseforge.py             --artifacts artifacts             --version "${{ steps.version.outputs.version }}"             --changelog-file notes.md             --release-type "${{ inputs.release_type || 'beta' }}"
-
-      - name: Keep the jars with the run
-        if: always()
-        uses: actions/upload-artifact@v5
-        with:
-          name: release-jars
-          path: dist/*.jar
+  ci:
+    uses: ItMeCasey/mod-ci/.github/workflows/release.yml@v2026.12.9
+    with:
+      ci_ref: v2026.12.9
+      release_type: ${{ inputs.release_type || 'beta' }}
+      publish: ${{ inputs.publish || false }}
+      dry_run: ${{ inputs.dry_run || false }}
+    secrets: inherit
