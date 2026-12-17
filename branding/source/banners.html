@@ -217,11 +217,7 @@ const ASSETS = {
     r.append(iconImg(104));
     r.append(el("div", {style: "display:flex;flex-direction:column;align-items:flex-start;gap:11px;flex:1"},
       half(pixelText("Skyblock Resources", 7)),
-      el("div", {class: "tag", style: "font-size:16px"}, "Generators, trees and crops. ", el("b", {}, "Mine nothing.")),
-      el("div", {class: "meta", style: "gap:6px"},
-        el("span", {class: "pill on", style: "font-size:11px;padding:3px 9px"}, "NeoForge and Forge"),
-        el("span", {class: "pill", style: "font-size:11px;padding:3px 9px"}, "Minecraft 1.20.1 to 26.1.2"),
-        el("span", {class: "pill", style: "font-size:11px;padding:3px 9px"}, "Resource tiers"))));
+      el("div", {class: "tag", style: "font-size:21px"}, "Generators, trees and crops. ", el("b", {}, "Mine nothing."))));
     const p = PANELS.generator(); p.style.cssText += ";zoom:.5;transform:rotate(-2deg)"; r.append(p);
   }],
   social: [1280, 640, (r) => {
@@ -245,8 +241,7 @@ const ASSETS = {
     for (const [k, t, d] of items) grid.append(el("div", {}, PANELS[k](), el("div", {class: "cap"}, el("b", {}, t), d)));
     r.append(grid);
     r.append(el("div", {class: "meta"},
-      el("span", {class: "pill on"}, "NeoForge and Forge"), el("span", {class: "pill"}, "Recipes in KubeJS"),
-      el("span", {class: "pill"}, "Mod compatibility"), el("span", {class: "pill"}, "GPL-3.0")));
+      el("span", {class: "pill"}, "Recipes in KubeJS"), el("span", {class: "pill"}, "Mod compatibility")));
   }],
 };
 for (const [k, label] of Object.entries({features: "Features", players: "For players", authors: "For mod authors", install: "Install", config: "Settings", faq: "FAQ"})) {
