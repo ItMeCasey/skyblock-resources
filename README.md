@@ -1,5 +1,7 @@
 # Skyblock Resources
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/7XACrXSduZ)
+
 Resource generators, tree generators and crop generators for skyblock packs. Each machine has a tier from stone up to netherite, and an upgrade card moves it up one tier in place.
 
 ![Skyblock Resources](branding/banners/banner.png)
