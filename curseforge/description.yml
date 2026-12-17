@@ -1,0 +1,30 @@
+folder: skyblock-resources
+name: Skyblock Resource Generators
+discord: https://discord.gg/7XACrXSduZ
+summary: Generators, trees and crops that turn one block of dirt into a resource engine, from stone up to netherite.
+intro: Each machine runs on its own tier, and you upgrade it in place when you're ready for more.
+sections:
+- header: features
+  title: Features
+  text: '- **Resource generators** from stone up to netherite.
+
+    - **Tree generators:** plant a sapling and it grows into a resource tree.
+
+    - **Crop generators** for wheat and for produce from food mods.
+
+    - **Upgrade cards** that move a machine up a tier without losing what''s in it.'
+- header: compat
+  title: Compatibility
+  text: '- Crops and trees from other mods
+
+    - KubeJS and ModJS scripting'
+faq:
+- - Can I change the drops?
+  - Yes. Tree and crop drops are recipes, so a pack can add or change them.
+- - Can I use it in my modpack?
+  - Yes.
+series: ItMeCasey
+related:
+- PrimaMateria
+- AeroFlux
+- VoidFactoryIdle
