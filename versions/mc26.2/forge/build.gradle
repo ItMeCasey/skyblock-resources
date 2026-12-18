@@ -5,7 +5,7 @@ plugins {
     id 'net.minecraftforge.gradle' version '7.0.42'
 }
 
-version = '2026.12.1'
+version = '2026.12.2'
 group = 'com.itmecasey.skyblockresources'
 
 // Jar name: skyblock_resources-forge-<minecraft version>-<mod version>

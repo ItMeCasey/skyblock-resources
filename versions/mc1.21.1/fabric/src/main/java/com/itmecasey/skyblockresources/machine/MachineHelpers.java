@@ -446,32 +446,6 @@ public final class MachineHelpers {
 		return 0;
 	}
 
-	public static void plantTree(LevelAccessor world, double x, double y, double z, BlockPos pos, ItemStack heldItem) {
-		ItemStack displayStack = heldItem.copy();
-		displayStack.setCount(1);
-		CustomData.update(DataComponents.CUSTOM_DATA, displayStack, tag -> tag.putString("type", "display"));
-		if (world instanceof ServerLevel level) {
-			ItemEntity displayItem = new ItemEntity(level, x + 0.5, y + 0.3, z + 0.5, displayStack);
-			displayItem.setPickUpDelay(10000);
-			displayItem.setUnlimitedLifetime();
-			level.addFreshEntity(displayItem);
-		}
-
-		Vec3 center = new Vec3(x + 0.5, y + 0.5, z + 0.5);
-		for (ItemEntity itemEntity : world.getEntitiesOfClass(ItemEntity.class, new AABB(center, center).inflate(1 / 2d), e -> true).stream().sorted(Comparator.comparingDouble(e -> e.distanceToSqr(center))).toList()) {
-			if (!getDisplayType(itemEntity.getItem()).equals("display"))
-				continue;
-			updateBlockString(world, pos, "item_uuid", itemEntity.getStringUUID());
-			itemEntity.teleportTo(x + 0.5, y + 0.3, z + 0.5);
-			itemEntity.setDeltaMovement(new Vec3(0, 0, 0));
-			itemEntity.setNoGravity(true);
-		}
-
-		updateBlockString(world, pos, "resource_name", BuiltInRegistries.ITEM.getKey(heldItem.getItem()).toString());
-		playSound(world, x, y, z, "block.cherry_sapling.place", 0.3f);
-		heldItem.shrink(1);
-	}
-
 	public static void playSound(LevelAccessor world, double x, double y, double z, String soundId, float volume) {
 		if (!(world instanceof Level level))
 			return;

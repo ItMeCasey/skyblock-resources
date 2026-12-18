@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "skyblock_resources",
-  "version": "2026.12.1",
+  "version": "2026.12.2",
   "name": "Skyblock Resources",
   "description": "Resource, tree, and crop generators for skyblock worlds.",
   "authors": ["ItMeCasey"],

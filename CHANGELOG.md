@@ -2,6 +2,11 @@
 
 All notable changes to the **Skyblock Resources** mod will be documented in this file.
 
+## [2026.12.2] - 2026-12-18 (all 18 builds)
+
+### Removed
+- Removed unreachable legacy generator-destroy procedures (`GeneratorBlockDestroyedByPlayerProcedure`, `GeneratorPlayerStartsToDestroyProcedure`), unused `MachineHelpers.plantTree` display-entity spawner, and unused `GLOBAL_ITEMS`, `GLOBAL_RESOURCE_NAME`, and `GLOBAL_ITEM_UUID` map variables (addressing dead code noted in [issue #2](https://github.com/ItMeCasey/skyblock-resources/issues/2); `/cleardisplayitems` remains available for cleaning up leftover display entities from older versions).
+
 ## [2026.12.1] - 2026-12-18 (all 18 builds)
 
 ### Added

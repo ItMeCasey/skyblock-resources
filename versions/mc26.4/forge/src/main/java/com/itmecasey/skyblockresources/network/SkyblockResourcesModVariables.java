@@ -105,25 +105,16 @@ public class SkyblockResourcesModVariables {
 			return instance;
 		}, instance -> instance.save(new CompoundTag(), RegistryAccess.EMPTY)), DataFixTypes.SAVED_DATA_RANDOM_SEQUENCES);
 		boolean syncDirty = false;
-		public double GLOBAL_ITEMS = 0;
-		public String GLOBAL_RESOURCE_NAME = "\"\"";
 		public ArrayList<Object> WoodenItems = new ArrayList<>();
-		public String GLOBAL_ITEM_UUID = "\"\"";
 		public ArrayList<Object> ALL_ITEMS = new ArrayList<>();
 
 		public void read(CompoundTag nbt, HolderGetter.Provider lookupProvider) {
-			GLOBAL_ITEMS = nbt.getDoubleOr("GLOBAL_ITEMS", 0);
-			GLOBAL_RESOURCE_NAME = nbt.getStringOr("GLOBAL_RESOURCE_NAME", "");
 			WoodenItems = NbtArrayLists.loadGlobalMap(nbt.getListOrEmpty("WoodenItems"), lookupProvider);
-			GLOBAL_ITEM_UUID = nbt.getStringOr("GLOBAL_ITEM_UUID", "");
 			ALL_ITEMS = NbtArrayLists.loadGlobalMap(nbt.getListOrEmpty("ALL_ITEMS"), lookupProvider);
 		}
 
 		public CompoundTag save(CompoundTag nbt, HolderGetter.Provider lookupProvider) {
-			nbt.putDouble("GLOBAL_ITEMS", GLOBAL_ITEMS);
-			nbt.putString("GLOBAL_RESOURCE_NAME", GLOBAL_RESOURCE_NAME);
 			nbt.put("WoodenItems", NbtArrayLists.saveGlobalMap(WoodenItems));
-			nbt.putString("GLOBAL_ITEM_UUID", GLOBAL_ITEM_UUID);
 			nbt.put("ALL_ITEMS", NbtArrayLists.saveGlobalMap(ALL_ITEMS));
 			return nbt;
 		}
