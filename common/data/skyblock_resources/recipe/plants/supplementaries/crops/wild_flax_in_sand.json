@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "supplementaries"
+    }
+  ],
+  "type": "skyblock_resources:crop_drops",
+  "seed": "supplementaries:wild_flax",
+  "soil": "#skyblock_resources:sand_soils",
+  "generator": "#skyblock_resources:crop_generators",
+  "outputs": {
+    "id": "supplementaries:flax_seeds",
+    "count": 1
+  },
+  "drops": [
+    {
+      "id": "supplementaries:flax_seeds",
+      "min": 1
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

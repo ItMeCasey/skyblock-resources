@@ -1,0 +1,62 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'net.fabricmc.fabric-loom' version '1.17.21'
+}
+
+version = '2026.12.1'
+group = 'com.itmecasey.skyblockresources'
+
+// Jar name: skyblock_resources-fabric-<minecraft version>-<mod version>
+base {
+    archivesName = 'skyblock_resources-fabric-26.1.2'
+}
+
+// Mojang ships Java 25 to end users in 26.1+, so the mod targets Java 25.
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+// Data and assets come from the shared common/ folder; see docs/PORTING_LAYOUT.md.
+ext.dataTarget = [mc: '26.1.2', format: 'v26', loader: 'fabric', conditionsMode: 'fabric']
+apply from: '../../../tools/common-data.gradle'
+
+loom {
+    runs {
+        client {
+            runDir 'run'
+        }
+        server {
+            runDir 'run'
+            programArg '--nogui'
+        }
+        gameTest {
+            server()
+            runDir 'run'
+            programArg '--nogui'
+            programArg '--port'
+            programArg '8675'
+            vmArg '-Dskyblock.selftest=true'
+        }
+    }
+}
+
+// The headless self-test calls server.halt(false); check the SELFTEST line in the log.
+tasks.matching { it.name == 'runGameTest' }.configureEach { it.ignoreExitValue = true }
+
+if (project.hasProperty('viewerCheck')) {
+    sourceSets.main.java.srcDir 'src/devtest/java'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+repositories {
+    maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:26.1.2"
+    implementation "net.fabricmc:fabric-loader:0.20.1"
+    implementation "net.fabricmc.fabric-api:fabric-api:0.155.3+26.1.2"
+}

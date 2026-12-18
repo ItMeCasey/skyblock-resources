@@ -1,0 +1,32 @@
+modLoader="javafml"
+loaderVersion="[67,)"
+license="GNU General Public License version 3 (GPLv3)"
+
+[[mods]]
+modId="skyblock_resources"
+version="2026.12.1"
+displayName="Skyblock Resources"
+displayURL="https://github.com/ItMeCasey"
+credits="ItMeCasey"
+authors="ItMeCasey"
+
+[[dependencies.skyblock_resources]]
+    modId="forge"
+    mandatory=true
+    versionRange="[67,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.skyblock_resources]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.4,26.5)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.skyblock_resources]]
+    modId="smwti"
+    mandatory=false
+    versionRange="[2026.11.1,)"
+    ordering="NONE"
+    side="BOTH"

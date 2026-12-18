@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterend"
+    }
+  ],
+  "type": "skyblock_resources:tree_drops",
+  "sapling": "betterend:small_jellyshroom",
+  "soil": "#skyblock_resources:end_soils",
+  "generator": "#skyblock_resources:tree_generators",
+  "outputs": {
+    "id": "betterend:jellyshroom_bark",
+    "count": 1
+  },
+  "drops": [
+    {
+      "id": "betterend:jellyshroom_bark",
+      "min": 1
+    },
+    {
+      "id": "betterend:jellyshroom_cap_purple",
+      "min": 20
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

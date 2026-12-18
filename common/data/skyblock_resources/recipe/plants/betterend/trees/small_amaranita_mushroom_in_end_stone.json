@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterend"
+    }
+  ],
+  "type": "skyblock_resources:tree_drops",
+  "sapling": "betterend:small_amaranita_mushroom",
+  "soil": "#skyblock_resources:end_soils",
+  "generator": "#skyblock_resources:tree_generators",
+  "outputs": {
+    "id": "betterend:amaranita_hyphae",
+    "count": 1
+  },
+  "drops": [
+    {
+      "id": "betterend:amaranita_hyphae",
+      "min": 1
+    },
+    {
+      "id": "betterend:amaranita_cap",
+      "min": 15
+    },
+    {
+      "id": "betterend:small_amaranita_mushroom",
+      "min": 5
+    },
+    {
+      "id": "minecraft:stick",
+      "min": 1,
+      "max": 3,
+      "chance": 0.082
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

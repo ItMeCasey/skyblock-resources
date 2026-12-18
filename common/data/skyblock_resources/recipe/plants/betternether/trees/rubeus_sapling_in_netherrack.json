@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betternether"
+    }
+  ],
+  "type": "skyblock_resources:tree_drops",
+  "sapling": "betternether:rubeus_sapling",
+  "soil": "#skyblock_resources:nether_soils",
+  "generator": "#skyblock_resources:tree_generators",
+  "outputs": {
+    "id": "betternether:rubeus_bark",
+    "count": 1
+  },
+  "drops": [
+    {
+      "id": "betternether:rubeus_bark",
+      "min": 1
+    },
+    {
+      "id": "betternether:rubeus_sapling",
+      "min": 1,
+      "max": 5,
+      "chance": 0.634
+    },
+    {
+      "id": "minecraft:stick",
+      "min": 1,
+      "max": 6,
+      "chance": 0.344
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

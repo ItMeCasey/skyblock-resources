@@ -139,22 +139,37 @@ abstract class PrepareCommonData extends DefaultTask {
                 return
             }
             String text = src.getText('UTF-8')
-            if (conditionsKey.get() != 'neoforge:conditions') {
-                text = text.replace('"neoforge:conditions"', '"' + conditionsKey.get() + '"')
-            }
-            if (modLoadedType.get() != 'neoforge:mod_loaded') {
-                text = text.replace('"neoforge:mod_loaded"', '"' + modLoadedType.get() + '"')
-            }
-            if (conditionsMode.get() == 'single' && text.contains('"' + conditionsKey.get() + '"')) {
-                def json = new JsonSlurper().parseText(text)
-                def list = json[conditionsKey.get()]
-                if (list instanceof List) {
-                    json.remove(conditionsKey.get())
-                    def single = list.size() == 1 ? list[0] : [type: 'forge:and', values: list]
-                    def converted = new LinkedHashMap()
-                    converted[conditionsKey.get()] = single
-                    converted.putAll(json)
-                    text = JsonOutput.prettyPrint(JsonOutput.toJson(converted)) + '\n'
+            if (conditionsMode.get() == 'fabric') {
+                if (text.contains('"neoforge:conditions"') || text.contains('"forge:conditions"')) {
+                    def json = new JsonSlurper().parseText(text)
+                    def condKey = json.containsKey('neoforge:conditions') ? 'neoforge:conditions' : 'forge:conditions'
+                    def list = json.remove(condKey)
+                    if (list instanceof List) {
+                        def modIds = list.collect { it?.modid }.findAll { it != null }
+                        def converted = new LinkedHashMap()
+                        converted['fabric:load_conditions'] = [[condition: 'fabric:all_mods_loaded', values: modIds]]
+                        converted.putAll(json)
+                        text = JsonOutput.prettyPrint(JsonOutput.toJson(converted)) + '\n'
+                    }
+                }
+            } else {
+                if (conditionsKey.get() != 'neoforge:conditions') {
+                    text = text.replace('"neoforge:conditions"', '"' + conditionsKey.get() + '"')
+                }
+                if (modLoadedType.get() != 'neoforge:mod_loaded') {
+                    text = text.replace('"neoforge:mod_loaded"', '"' + modLoadedType.get() + '"')
+                }
+                if (conditionsMode.get() == 'single' && text.contains('"' + conditionsKey.get() + '"')) {
+                    def json = new JsonSlurper().parseText(text)
+                    def list = json[conditionsKey.get()]
+                    if (list instanceof List) {
+                        json.remove(conditionsKey.get())
+                        def single = list.size() == 1 ? list[0] : [type: 'forge:and', values: list]
+                        def converted = new LinkedHashMap()
+                        converted[conditionsKey.get()] = single
+                        converted.putAll(json)
+                        text = JsonOutput.prettyPrint(JsonOutput.toJson(converted)) + '\n'
+                    }
                 }
             }
             tagMap.get().each { from, to -> text = text.replace('"#' + from + '"', '"#' + to + '"').replace('"' + from + '"', '"' + to + '"') }
@@ -186,11 +201,11 @@ def prepare = tasks.register('prepareCommonData', PrepareCommonData) {
     }
     outputDir = layout.buildDirectory.dir('generated/common-data')
     it.format = format
-    conditionsMode = target.conditionsMode ?: 'array'
+    conditionsMode = target.conditionsMode ?: (loader == 'fabric' ? 'fabric' : 'array')
     conditionsKey = target.conditionsKey ?: (format == 'v20' ? 'conditions' : (loader == 'forge' ? 'forge:conditions' : 'neoforge:conditions'))
     modLoadedType = target.modLoadedType ?: ((format == 'v20' || loader == 'forge') ? 'forge:mod_loaded' : 'neoforge:mod_loaded')
     // Item tags that exist under another name; older versions use the Forge names.
-    tagMap = target.tagMap ?: (format == 'v20' ? ['c:stones': 'forge:stone'] : [:])
+    tagMap = target.tagMap ?: ((format == 'v20' && loader != 'fabric') ? ['c:stones': 'forge:stone'] : [:])
     // Paths that only exist in newer formats (item definitions came with 1.21.4).
     droppedPaths = target.droppedPaths ?: (format == 'v26' ? [] : ['assets/*/items/'])
 }

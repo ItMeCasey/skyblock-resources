@@ -1,0 +1,36 @@
+{
+  "curseforgeProject": "594061",
+  "mediaPage": "https://authors.curseforge.com/#/projects/594061/media",
+  "images": [
+    {
+      "file": "resource_generators.png",
+      "title": "Resource Generators",
+      "description": "These generators produce configured resources into internal storage. From left to right: Wooden, Stone, Iron, Diamond and Netherite.",
+      "uploaded": null
+    },
+    {
+      "file": "tree_generators.png",
+      "title": "Tree Generators",
+      "description": "Tree generators produce drops from supported trees into internal storage. From left to right: Wooden, Stone, Iron, Diamond and Netherite.",
+      "uploaded": null
+    },
+    {
+      "file": "crop_generators.png",
+      "title": "Crop Generators",
+      "description": "Crop generators produce drops from supported crops into internal storage. From left to right: Wooden, Stone, Iron, Diamond and Netherite.",
+      "uploaded": null
+    },
+    {
+      "file": "screwdriver.png",
+      "title": "Screwdriver",
+      "description": "The screwdriver changes a generator’s output direction.",
+      "uploaded": null
+    },
+    {
+      "file": "items.png",
+      "title": "Skyblock Resources items",
+      "description": "",
+      "uploaded": null
+    }
+  ]
+}

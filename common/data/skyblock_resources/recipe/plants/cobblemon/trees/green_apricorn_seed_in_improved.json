@@ -1,0 +1,42 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cobblemon"
+    }
+  ],
+  "type": "skyblock_resources:tree_drops",
+  "sapling": "cobblemon:green_apricorn_seed",
+  "soil": "#skyblock_resources:improved_soils",
+  "generator": "#skyblock_resources:tree_generators",
+  "outputs": {
+    "id": "cobblemon:apricorn_log",
+    "count": 1
+  },
+  "drops": [
+    {
+      "id": "cobblemon:apricorn_log",
+      "min": 1
+    },
+    {
+      "id": "cobblemon:green_apricorn",
+      "min": 8
+    },
+    {
+      "id": "cobblemon:green_apricorn_seed",
+      "min": 1,
+      "max": 5,
+      "chance": 0.544
+    },
+    {
+      "id": "minecraft:stick",
+      "min": 1,
+      "max": 7,
+      "chance": 0.338
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

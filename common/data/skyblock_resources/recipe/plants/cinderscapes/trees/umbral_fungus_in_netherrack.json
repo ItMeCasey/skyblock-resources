@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cinderscapes"
+    }
+  ],
+  "type": "skyblock_resources:tree_drops",
+  "sapling": "cinderscapes:umbral_fungus",
+  "soil": "#skyblock_resources:nether_soils",
+  "generator": "#skyblock_resources:tree_generators",
+  "outputs": {
+    "id": "cinderscapes:umbral_hyphae",
+    "count": 1
+  },
+  "drops": [
+    {
+      "id": "cinderscapes:umbral_hyphae",
+      "min": 1
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

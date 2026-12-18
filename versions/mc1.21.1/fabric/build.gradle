@@ -1,0 +1,58 @@
+plugins {
+    id 'java-library'
+    id 'idea'
+    id 'fabric-loom' version '1.9.2'
+}
+
+version = '2026.12.1'
+group = 'com.itmecasey.skyblockresources'
+
+// Jar name: skyblock_resources-fabric-<minecraft version>-<mod version>
+base {
+    archivesName = 'skyblock_resources-fabric-1.21.1'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// Data and assets come from the shared common/ folder; see docs/PORTING_LAYOUT.md.
+ext.dataTarget = [mc: '1.21.1', format: 'v21', loader: 'fabric', conditionsMode: 'fabric']
+apply from: '../../../tools/common-data.gradle'
+
+loom {
+    runs {
+        client {
+            runDir 'run'
+        }
+        server {
+            runDir 'run'
+            programArg '--nogui'
+        }
+        gameTest {
+            server()
+            runDir 'run'
+            programArg '--nogui'
+            programArg '--port'
+            programArg '8676'
+            vmArg '-Dskyblock.selftest=true'
+        }
+    }
+}
+
+// The headless self-test calls server.halt(false); check the SELFTEST line in the log.
+tasks.matching { it.name == 'runGameTest' }.configureEach { it.ignoreExitValue = true }
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+repositories {
+    maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.1'
+    mappings loom.officialMojangMappings()
+    modImplementation 'net.fabricmc:fabric-loader:0.16.9'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.116.17+1.21.1'
+}

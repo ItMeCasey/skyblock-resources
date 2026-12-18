@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "wilderwild"
+    }
+  ],
+  "type": "skyblock_resources:crop_drops",
+  "seed": "wilderwild:tube_worms",
+  "soil": "minecraft:water_bucket",
+  "generator": "#skyblock_resources:crop_generators",
+  "outputs": {
+    "id": "wilderwild:tube_worms",
+    "count": 1
+  },
+  "drops": [
+    {
+      "id": "wilderwild:tube_worms",
+      "min": 1
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

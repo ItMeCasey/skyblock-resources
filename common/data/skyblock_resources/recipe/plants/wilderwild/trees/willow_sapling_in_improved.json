@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "wilderwild"
+    }
+  ],
+  "type": "skyblock_resources:tree_drops",
+  "sapling": "wilderwild:willow_sapling",
+  "soil": "#skyblock_resources:improved_soils",
+  "generator": "#skyblock_resources:tree_generators",
+  "outputs": {
+    "id": "wilderwild:willow_log",
+    "count": 1
+  },
+  "drops": [
+    {
+      "id": "wilderwild:willow_log",
+      "min": 1
+    },
+    {
+      "id": "wilderwild:willow_sapling",
+      "min": 1,
+      "max": 5,
+      "chance": 0.662
+    },
+    {
+      "id": "minecraft:stick",
+      "min": 1,
+      "max": 7,
+      "chance": 0.35
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

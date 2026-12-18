@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterend"
+    }
+  ],
+  "type": "skyblock_resources:tree_drops",
+  "sapling": "betterend:helix_tree_sapling",
+  "soil": "#skyblock_resources:end_soils",
+  "generator": "#skyblock_resources:tree_generators",
+  "outputs": {
+    "id": "betterend:helix_tree_bark",
+    "count": 1
+  },
+  "drops": [
+    {
+      "id": "betterend:helix_tree_bark",
+      "min": 1
+    },
+    {
+      "id": "betterend:helix_tree_leaves",
+      "min": 20
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

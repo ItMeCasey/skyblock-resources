@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cobblemon"
+    }
+  ],
+  "type": "skyblock_resources:crop_drops",
+  "seed": "cobblemon:ganlon_berry",
+  "soil": "#skyblock_resources:crop_soils",
+  "generator": "#skyblock_resources:crop_generators",
+  "outputs": {
+    "id": "cobblemon:ganlon_berry",
+    "count": 1
+  },
+  "drops": [
+    {
+      "id": "cobblemon:ganlon_berry",
+      "min": 1
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

@@ -2,6 +2,21 @@
 
 All notable changes to the **Skyblock Resources** mod will be documented in this file.
 
+## [2026.12.1] - 2026-12-18 (all 18 builds)
+
+### Added
+- **Fabric support & Minecraft 26.4:** Added Fabric builds across all six supported Minecraft versions (`1.20.1`, `1.21.1`, `26.1.2`, `26.2`, `26.3`, `26.4`) and added Minecraft `26.4` builds for Forge, NeoForge, and Fabric (18 builds total).
+- **26.4 Poplar tree & fallback tree structure:** Added the vanilla `26.4` Poplar sapling `.nbt` structure and recipes, and added `minecraft_oak_sapling.nbt` fallback across all 18 builds when a sapling has no dedicated tree structure file.
+- **14 new modded integrations (tree structures + `mod_loaded` recipes):** Scanned live mod jars and added `53` real grown tree `.nbt` structures alongside `mod_loaded`-gated tree, crop, and resource generator recipes following valid block/soil placement rules for **BetterEnd**, **BetterNether**, **Wilder Wild**, **Cobblemon**, **[Let's Do] Vinery**, **[Let's Do] Farm & Charm**, **[Let's Do] HerbalBrews**, **[Let's Do] Beachparty**, **Supplementaries**, **Cultural Delights**, **Terrestria**, **Cinderscapes**, **Traverse**, and **Tech Reborn**.
+
+### Changed
+- **Generator output highlight:** Replaced the image texture overlay on generator output sides with a partially transparent blue face highlight.
+- **Shared cross-version recipe coverage:** Promoted shared mod recipes from version-specific overrides into `common/` so every loader and Minecraft version shares maximum mod support (`65` mods on `1.20.1`, `66` mods on `1.21.1`–`26.4`), with targeted `overrides/` only for version/loader differences.
+
+### Fixed
+- **26.4 tree structure rendering:** Updated legacy `.nbt` structure loading on `26.4` via `DataFixTypes.STRUCTURE` so tree previews render properly in-world.
+- **26.x mod compatibility:** Added `.delete` overrides across `26.1.2`–`26.4` for items removed in newer mod ports (`terrestria` basalt variants and `wilderwild:wildflowers`).
+
 ## [2026.11.5] - Unreleased (all ten builds)
 
 ### Added

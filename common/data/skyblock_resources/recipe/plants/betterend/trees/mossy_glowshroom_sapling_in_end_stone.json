@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterend"
+    }
+  ],
+  "type": "skyblock_resources:tree_drops",
+  "sapling": "betterend:mossy_glowshroom_sapling",
+  "soil": "#skyblock_resources:end_soils",
+  "generator": "#skyblock_resources:tree_generators",
+  "outputs": {
+    "id": "betterend:mossy_glowshroom_bark",
+    "count": 1
+  },
+  "drops": [
+    {
+      "id": "betterend:mossy_glowshroom_bark",
+      "min": 1
+    },
+    {
+      "id": "betterend:mossy_glowshroom_cap",
+      "min": 19
+    },
+    {
+      "id": "betterend:mossy_glowshroom_sapling",
+      "min": 1
+    },
+    {
+      "id": "minecraft:stick",
+      "min": 1,
+      "max": 2,
+      "chance": 0.016
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

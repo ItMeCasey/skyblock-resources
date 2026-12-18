@@ -43,6 +43,13 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 @EventBusSubscriber(value = Dist.CLIENT)
 public class ShowGeneratorResource {
+	private static final ResourceLocation OUTPUT_HIGHLIGHT_TEXTURE = new ResourceLocation("skyblock_resources", "textures/misc/output_highlight.png");
+	private static final int OUTPUT_HIGHLIGHT_R = 38;
+	private static final int OUTPUT_HIGHLIGHT_G = 128;
+	private static final int OUTPUT_HIGHLIGHT_B = 255;
+	private static final int OUTPUT_HIGHLIGHT_A = 115;
+	private static final float OUTPUT_HIGHLIGHT_OFFSET = 0.0015f;
+
 	private static net.minecraft.client.renderer.RenderType blockOverlayTextureRenderType(ResourceLocation texture) {
 		return net.minecraft.client.renderer.RenderType.entityTranslucent(texture);
 	}
@@ -437,76 +444,83 @@ public class ShowGeneratorResource {
 			_poseStack.pushPose();
 			_poseStack.translate(x - _camera.x + 0.5, y - _camera.y + 0.5, z - _camera.z + 0.5);
 			_poseStack.mulPose(faceRotation(_side));
-			_poseStack.translate(_position.x, _position.y, _position.z);
+			_poseStack.translate(_position.x, _position.y, _position.z - 0.002);
 			_poseStack.scale(-_scale, -_scale, _scale);
 			OverlayRender.submitText(_poseStack, localX(_placement, _font.width(_text)), localY(_placement, _font.lineHeight), _text,
 					net.minecraft.client.renderer.LevelRenderer.getLightColor(Minecraft.getInstance().level, net.minecraft.core.BlockPos.containing(x, y, z).relative(_side)), _textColor);
 			_poseStack.popPose();
 		}
-		if (entity.isShiftKeyDown()) {
-			if (entity.getMainHandItem().getItem() == SkyblockResourcesModItems.SCREWDRIVER.get()) {
-				for (Direction directioniterator : outputSides(world, BlockPos.containing(x, y, z))) {
-					if (event != null) {
-					RenderLevelStageEvent _overlayEvent = event;
-						String _placement = "MIDDLE_CENTER";
-						Direction _side = directioniterator;
-						float _scale = (float) 0.6;
-						ResourceLocation _texture = new ResourceLocation("skyblock_resources:textures/screens/ouput.png");
-						String _rawColor = "" + "#ffffffff";
-						_rawColor = _rawColor.trim().replace("#", "").replace("0x", "").replace("0X", "").replace("\"", "");
-						long _parsedColor = 0xFFFFFFFFL;
-						try {
-							_parsedColor = Long.parseLong(_rawColor, 16);
-						} catch (Exception _e) {
-							_parsedColor = 0xFFFFFFFFL;
-						}
-						int _rTint, _gTint, _bTint, _aTint;
-						if (_rawColor.length() == 8) {
-							_rTint = (int) ((_parsedColor >> 24) & 0xFF);
-							_gTint = (int) ((_parsedColor >> 16) & 0xFF);
-							_bTint = (int) ((_parsedColor >> 8) & 0xFF);
-							_aTint = (int) (_parsedColor & 0xFF);
-						} else {
-							_rTint = (int) ((_parsedColor >> 16) & 0xFF);
-							_gTint = (int) ((_parsedColor >> 8) & 0xFF);
-							_bTint = (int) (_parsedColor & 0xFF);
-							_aTint = 255;
-						}
-						boolean _useColor = true;
-						float _tintAlpha = _useColor ? Math.max(0.0f, Math.min(1.0f, (float) _aTint / 255.0f)) : 0.0f;
-						int _r = Math.max(0, Math.min(255, Math.round(255.0f * (1.0f - _tintAlpha) + (float) _rTint * _tintAlpha)));
-						int _g = Math.max(0, Math.min(255, Math.round(255.0f * (1.0f - _tintAlpha) + (float) _gTint * _tintAlpha)));
-						int _b = Math.max(0, Math.min(255, Math.round(255.0f * (1.0f - _tintAlpha) + (float) _bTint * _tintAlpha)));
-						int _a = (int) (Math.max(0.0f, Math.min(1.0f, (float) 0.75)) * 255.0f);
-						PoseStack _poseStack = _overlayEvent.getPoseStack();
-						Vec3 _camera = _overlayEvent.getCamera().getPosition();
-						double _padding = ((Number) 0).doubleValue() / 16.0;
-						Vec3 _position = true
-								? shapeBoundsPlacement(world.getBlockState(BlockPos.containing(x, y, z)), world, BlockPos.containing(x, y, z), _side, _placement, _scale, _scale, _padding)
-								: new Vec3(itemPlacementX(_placement, _scale) + placementOffsetX(_placement, _padding), itemPlacementY(_placement, _scale) + placementOffsetY(_placement, _padding), -0.501);
-						_poseStack.pushPose();
-						_poseStack.translate(x - _camera.x + 0.5, y - _camera.y + 0.5, z - _camera.z + 0.5);
-						_poseStack.mulPose(faceRotation(_side));
-						_poseStack.translate(_position.x, _position.y, _position.z);
-						_poseStack.scale(_scale, _scale, 1.0f);
-						boolean _flipWinding = _side == Direction.UP || _side == Direction.DOWN;
-						OverlayRender.submitCustomGeometry(_poseStack, blockOverlayTextureRenderType(_texture), (_pose, _consumer) -> {
-							if (_flipWinding) {
-								_consumer.vertex(_pose.pose(), -0.5f, -0.5f, 0).color(_r, _g, _b, _a).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(_pose.normal(), 0, 0, -1).endVertex();
-								_consumer.vertex(_pose.pose(), -0.5f, 0.5f, 0).color(_r, _g, _b, _a).uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(_pose.normal(), 0, 0, -1).endVertex();
-								_consumer.vertex(_pose.pose(), 0.5f, 0.5f, 0).color(_r, _g, _b, _a).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(_pose.normal(), 0, 0, -1).endVertex();
-								_consumer.vertex(_pose.pose(), 0.5f, -0.5f, 0).color(_r, _g, _b, _a).uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(_pose.normal(), 0, 0, -1).endVertex();
-							} else {
-								_consumer.vertex(_pose.pose(), 0.5f, -0.5f, 0).color(_r, _g, _b, _a).uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(_pose.normal(), 0, 0, -1).endVertex();
-								_consumer.vertex(_pose.pose(), 0.5f, 0.5f, 0).color(_r, _g, _b, _a).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(_pose.normal(), 0, 0, -1).endVertex();
-								_consumer.vertex(_pose.pose(), -0.5f, 0.5f, 0).color(_r, _g, _b, _a).uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(_pose.normal(), 0, 0, -1).endVertex();
-								_consumer.vertex(_pose.pose(), -0.5f, -0.5f, 0).color(_r, _g, _b, _a).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(_pose.normal(), 0, 0, -1).endVertex();
-							}
-						});
-						_poseStack.popPose();
+		renderOutputHighlight(event, minecraft, position);
+	}
+
+	static void renderOutputHighlight(RenderLevelStageEvent event, Minecraft minecraft, BlockPos position) {
+		if (event == null || minecraft.level == null || minecraft.player == null || !minecraft.player.isShiftKeyDown())
+			return;
+		var player = minecraft.player;
+		if (player.getMainHandItem().getItem() != SkyblockResourcesModItems.SCREWDRIVER.get() && player.getOffhandItem().getItem() != SkyblockResourcesModItems.SCREWDRIVER.get())
+			return;
+		Level world = minecraft.level;
+		var shape = world.getBlockState(position).getShape(world, position);
+		var bounds = shape.isEmpty() ? net.minecraft.world.phys.shapes.Shapes.block().bounds() : shape.bounds();
+		float x0 = (float) bounds.minX;
+		float x1 = (float) bounds.maxX;
+		float y0 = (float) bounds.minY;
+		float y1 = (float) bounds.maxY;
+		float z0 = (float) bounds.minZ;
+		float z1 = (float) bounds.maxZ;
+		float eps = OUTPUT_HIGHLIGHT_OFFSET;
+		PoseStack poseStack = event.getPoseStack();
+		Vec3 camera = event.getCamera().getPosition();
+		for (Direction side : outputSides(world, position)) {
+			poseStack.pushPose();
+			poseStack.translate(position.getX() - camera.x, position.getY() - camera.y, position.getZ() - camera.z);
+			OverlayRender.submitCustomGeometry(poseStack, blockOverlayTextureRenderType(OUTPUT_HIGHLIGHT_TEXTURE), (pose, consumer) -> {
+				switch (side) {
+					case DOWN -> {
+						float y = y0 - eps;
+						consumer.vertex(pose.pose(), x0, y, z0).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 0, -1, 0).endVertex();
+						consumer.vertex(pose.pose(), x1, y, z0).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 0, -1, 0).endVertex();
+						consumer.vertex(pose.pose(), x1, y, z1).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 0, -1, 0).endVertex();
+						consumer.vertex(pose.pose(), x0, y, z1).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 0, -1, 0).endVertex();
+					}
+					case UP -> {
+						float y = y1 + eps;
+						consumer.vertex(pose.pose(), x0, y, z1).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 0, 1, 0).endVertex();
+						consumer.vertex(pose.pose(), x1, y, z1).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 0, 1, 0).endVertex();
+						consumer.vertex(pose.pose(), x1, y, z0).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 0, 1, 0).endVertex();
+						consumer.vertex(pose.pose(), x0, y, z0).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 0, 1, 0).endVertex();
+					}
+					case NORTH -> {
+						float z = z0 - eps;
+						consumer.vertex(pose.pose(), x1, y0, z).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 0, 0, -1).endVertex();
+						consumer.vertex(pose.pose(), x0, y0, z).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 0, 0, -1).endVertex();
+						consumer.vertex(pose.pose(), x0, y1, z).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 0, 0, -1).endVertex();
+						consumer.vertex(pose.pose(), x1, y1, z).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 0, 0, -1).endVertex();
+					}
+					case SOUTH -> {
+						float z = z1 + eps;
+						consumer.vertex(pose.pose(), x0, y0, z).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 0, 0, 1).endVertex();
+						consumer.vertex(pose.pose(), x1, y0, z).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 0, 0, 1).endVertex();
+						consumer.vertex(pose.pose(), x1, y1, z).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 0, 0, 1).endVertex();
+						consumer.vertex(pose.pose(), x0, y1, z).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 0, 0, 1).endVertex();
+					}
+					case WEST -> {
+						float x = x0 - eps;
+						consumer.vertex(pose.pose(), x, y0, z0).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), -1, 0, 0).endVertex();
+						consumer.vertex(pose.pose(), x, y0, z1).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), -1, 0, 0).endVertex();
+						consumer.vertex(pose.pose(), x, y1, z1).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), -1, 0, 0).endVertex();
+						consumer.vertex(pose.pose(), x, y1, z0).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), -1, 0, 0).endVertex();
+					}
+					case EAST -> {
+						float x = x1 + eps;
+						consumer.vertex(pose.pose(), x, y0, z1).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 1, 0, 0).endVertex();
+						consumer.vertex(pose.pose(), x, y0, z0).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 1, 0, 0).endVertex();
+						consumer.vertex(pose.pose(), x, y1, z0).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 1, 0, 0).endVertex();
+						consumer.vertex(pose.pose(), x, y1, z1).color(OUTPUT_HIGHLIGHT_R, OUTPUT_HIGHLIGHT_G, OUTPUT_HIGHLIGHT_B, OUTPUT_HIGHLIGHT_A).uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(0xF000F0).normal(pose.normal(), 1, 0, 0).endVertex();
 					}
 				}
-			}
+			});
+			poseStack.popPose();
 		}
 	}
 

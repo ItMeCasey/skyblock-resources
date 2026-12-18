@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    }
+  ],
+  "type": "skyblock_resources:tree_drops",
+  "sapling": "culturaldelights:lemon_sapling",
+  "soil": "minecraft:farmland",
+  "generator": "#skyblock_resources:tree_generators",
+  "outputs": {
+    "id": "culturaldelights:lemon_log",
+    "count": 1
+  },
+  "drops": [
+    {
+      "id": "culturaldelights:lemon_log",
+      "min": 1
+    },
+    {
+      "id": "culturaldelights:lemon_sapling",
+      "min": 1,
+      "max": 6,
+      "chance": 0.658
+    },
+    {
+      "id": "culturaldelights:lemon",
+      "min": 1,
+      "max": 4,
+      "chance": 0.338
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

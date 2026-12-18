@@ -3,14 +3,19 @@
   "name": "Skyblock Resources",
   "layout": "versions/mc{mc}/{loader}",
   "curseforge": {
-    "project_id": 594061
+    "project_id": 594061,
+    "requires_by_loader": {
+      "fabric": [
+        "fabric-api"
+      ]
+    }
   },
   "selftest": {
     "task": "runGameTest",
     "pass": "SELFTEST PASSED",
     "timeout": 900,
     "before": [
-      "mkdir -p run-gametest && echo eula=true > run-gametest/eula.txt"
+      "mkdir -p run run-gametest && echo eula=true > run/eula.txt && echo eula=true > run-gametest/eula.txt"
     ]
   },
   "strip_from_jar": "/gametest/HeadlessSelfTest(\\$[^/]*)?\\.class$"

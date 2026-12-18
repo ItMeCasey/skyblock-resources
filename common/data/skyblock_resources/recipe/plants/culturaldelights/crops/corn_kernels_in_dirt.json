@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    }
+  ],
+  "type": "skyblock_resources:crop_drops",
+  "seed": "culturaldelights:corn_kernels",
+  "soil": "#skyblock_resources:crop_soils",
+  "generator": "#skyblock_resources:crop_generators",
+  "outputs": {
+    "id": "culturaldelights:corn_cob",
+    "count": 1
+  },
+  "drops": [
+    {
+      "id": "culturaldelights:corn_cob",
+      "min": 1,
+      "max": 3
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

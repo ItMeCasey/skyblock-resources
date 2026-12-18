@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "cobblemon"
+    }
+  ],
+  "type": "skyblock_resources:crop_drops",
+  "seed": "cobblemon:medicinal_leek",
+  "soil": "minecraft:water_bucket",
+  "generator": "#skyblock_resources:crop_generators",
+  "outputs": {
+    "id": "cobblemon:medicinal_leek",
+    "count": 2
+  },
+  "drops": [
+    {
+      "id": "cobblemon:medicinal_leek",
+      "min": 2,
+      "max": 5
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

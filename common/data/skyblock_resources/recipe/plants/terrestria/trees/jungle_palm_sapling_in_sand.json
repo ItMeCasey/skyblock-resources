@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "terrestria"
+    }
+  ],
+  "type": "skyblock_resources:tree_drops",
+  "sapling": "terrestria:jungle_palm_sapling",
+  "soil": "#skyblock_resources:sand_soils",
+  "generator": "#skyblock_resources:tree_generators",
+  "outputs": {
+    "id": "minecraft:jungle_wood",
+    "count": 1
+  },
+  "drops": [
+    {
+      "id": "minecraft:jungle_wood",
+      "min": 1
+    },
+    {
+      "id": "terrestria:jungle_palm_sapling",
+      "min": 1,
+      "max": 5,
+      "chance": 0.776
+    },
+    {
+      "id": "minecraft:stick",
+      "min": 1,
+      "max": 5,
+      "chance": 0.336
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

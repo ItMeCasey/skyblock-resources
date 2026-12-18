@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "betterend"
+    }
+  ],
+  "type": "skyblock_resources:tree_drops",
+  "sapling": "betterend:tenanea_sapling",
+  "soil": "#skyblock_resources:end_soils",
+  "generator": "#skyblock_resources:tree_generators",
+  "outputs": {
+    "id": "betterend:tenanea_bark",
+    "count": 1
+  },
+  "drops": [
+    {
+      "id": "betterend:tenanea_bark",
+      "min": 1
+    },
+    {
+      "id": "betterend:tenanea_sapling",
+      "min": 15,
+      "max": 18
+    },
+    {
+      "id": "minecraft:stick",
+      "min": 1,
+      "max": 5,
+      "chance": 0.346
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

@@ -408,75 +408,96 @@ public class TreeGeneratorOverlay {
 	private static BlockOverlayTreeStructureData blockOverlayGetTreeStructure(String name) {
 		if (name == null || name.isBlank())
 			return BLOCK_OVERLAY_EMPTY_TREE_STRUCTURE;
-		return BLOCK_OVERLAY_TREE_STRUCTURE_CACHE.computeIfAbsent(name, structureName -> {
-			try {
-				String[] candidatePaths = new String[]{"data/skyblock_resources/structure/" + structureName + ".nbt", "assets/skyblock_resources/structures/" + structureName + ".nbt"};
-				java.io.InputStream foundStream = null;
-				for (String path : candidatePaths) {
-					foundStream = Thread.currentThread().getContextClassLoader().getResourceAsStream(path);
-					if (foundStream != null) {
-						break;
-					}
+		BlockOverlayTreeStructureData cached = BLOCK_OVERLAY_TREE_STRUCTURE_CACHE.get(name);
+		if (cached != null)
+			return cached;
+		BlockOverlayTreeStructureData loaded = blockOverlayLoadTreeStructure(name);
+		if (loaded.blocks().isEmpty() && !"minecraft_oak_sapling".equals(name)) {
+			loaded = blockOverlayGetTreeStructure("minecraft_oak_sapling");
+		}
+		BLOCK_OVERLAY_TREE_STRUCTURE_CACHE.put(name, loaded);
+		return loaded;
+	}
+
+	private static BlockOverlayTreeStructureData blockOverlayLoadTreeStructure(String structureName) {
+		try {
+			String[] candidatePaths = new String[]{"data/skyblock_resources/structure/" + structureName + ".nbt", "assets/skyblock_resources/structures/" + structureName + ".nbt"};
+			java.io.InputStream foundStream = null;
+			for (String path : candidatePaths) {
+				foundStream = TreeGeneratorOverlay.class.getResourceAsStream("/" + path);
+				if (foundStream == null) {
+					ClassLoader cl = TreeGeneratorOverlay.class.getClassLoader();
+					if (cl != null)
+						foundStream = cl.getResourceAsStream(path);
 				}
 				if (foundStream == null) {
-					return BLOCK_OVERLAY_EMPTY_TREE_STRUCTURE;
+					ClassLoader tccl = Thread.currentThread().getContextClassLoader();
+					if (tccl != null)
+						foundStream = tccl.getResourceAsStream(path);
 				}
-				net.minecraft.nbt.CompoundTag tag;
-				try (java.io.InputStream in = foundStream) {
-					tag = net.minecraft.nbt.NbtIo.readCompressed(in, net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+				if (foundStream != null) {
+					break;
 				}
-				var template = new net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate();
-				template.load(net.minecraft.core.registries.BuiltInRegistries.BLOCK, tag);
-				// StructureTemplate.filterBlocks(pos, settings, block) returns ONLY blocks matching that
-				// exact type (Palette.blocks(Block) is an inclusive filter, not an exclusion) and there is
-				// no public "get everything" accessor, so discover the structure's own palette block types
-				// first, then aggregate filterBlocks(...) once per distinct type.
-				java.util.Set<net.minecraft.world.level.block.Block> paletteBlockTypes = new java.util.LinkedHashSet<>();
-				net.minecraft.nbt.ListTag paletteListList = tag.getListOrEmpty("palettes");
-				net.minecraft.nbt.ListTag paletteTag = !paletteListList.isEmpty() ? paletteListList.getListOrEmpty(0) : tag.getListOrEmpty("palette");
-				for (int i = 0; i < paletteTag.size(); i++) {
-					var paletteState = net.minecraft.nbt.NbtUtils.readBlockState(net.minecraft.core.registries.BuiltInRegistries.BLOCK, paletteTag.getCompoundOrEmpty(i));
-					if (!paletteState.isAir() && paletteState.getBlock() != net.minecraft.world.level.block.Blocks.STRUCTURE_VOID)
-						paletteBlockTypes.add(paletteState.getBlock());
-				}
-				var placeSettings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings();
-				java.util.List<net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo> infos = new java.util.ArrayList<>();
-				for (var blockType : paletteBlockTypes) {
-					infos.addAll(template.filterBlocks(net.minecraft.core.BlockPos.ZERO, placeSettings, blockType));
-				}
-				java.util.List<BlockOverlayTreeStructureBlock> blocks = new java.util.ArrayList<>();
-				int minX = Integer.MAX_VALUE;
-				int maxX = Integer.MIN_VALUE;
-				int minY = Integer.MAX_VALUE;
-				int maxY = Integer.MIN_VALUE;
-				int minZ = Integer.MAX_VALUE;
-				int maxZ = Integer.MIN_VALUE;
-				for (var info : infos) {
-					if (info.state().isAir())
-						continue;
-					blocks.add(new BlockOverlayTreeStructureBlock(info.pos(), info.state()));
-					minX = Math.min(minX, info.pos().getX());
-					maxX = Math.max(maxX, info.pos().getX());
-					minY = Math.min(minY, info.pos().getY());
-					maxY = Math.max(maxY, info.pos().getY());
-					minZ = Math.min(minZ, info.pos().getZ());
-					maxZ = Math.max(maxZ, info.pos().getZ());
-				}
-				if (blocks.isEmpty()) {
-					return BLOCK_OVERLAY_EMPTY_TREE_STRUCTURE;
-				}
-				// Center on the structure's own declared size (the capture region, always a symmetric
-				// square around the trunk), NOT the bounding box of actual non-air blocks - a lopsided
-				// canopy (random leaf spread) would otherwise pull the center away from the trunk.
-				net.minecraft.core.Vec3i declaredSize = template.getSize();
-				double centerX = declaredSize.getX() / 2.0;
-				double centerZ = declaredSize.getZ() / 2.0;
-				int maxDimension = Math.max(maxX - minX + 1, Math.max(maxY - minY + 1, maxZ - minZ + 1));
-				return new BlockOverlayTreeStructureData(java.util.List.copyOf(blocks), centerX, centerZ, minY, maxY, maxDimension);
-			} catch (Exception exception) {
+			}
+			if (foundStream == null) {
 				return BLOCK_OVERLAY_EMPTY_TREE_STRUCTURE;
 			}
-		});
+			net.minecraft.nbt.CompoundTag tag;
+			try (java.io.InputStream in = foundStream) {
+				tag = net.minecraft.nbt.NbtIo.readCompressed(in, net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+			}
+			var template = new net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate();
+			template.load(net.minecraft.core.registries.BuiltInRegistries.BLOCK, tag);
+			// StructureTemplate.filterBlocks(pos, settings, block) returns ONLY blocks matching that
+			// exact type (Palette.blocks(Block) is an inclusive filter, not an exclusion) and there is
+			// no public "get everything" accessor, so discover the structure's own palette block types
+			// first, then aggregate filterBlocks(...) once per distinct type.
+			java.util.Set<net.minecraft.world.level.block.Block> paletteBlockTypes = new java.util.LinkedHashSet<>();
+			net.minecraft.nbt.ListTag paletteListList = tag.getListOrEmpty("palettes");
+			net.minecraft.nbt.ListTag paletteTag = !paletteListList.isEmpty() ? paletteListList.getListOrEmpty(0) : tag.getListOrEmpty("palette");
+			for (int i = 0; i < paletteTag.size(); i++) {
+				var paletteState = net.minecraft.nbt.NbtUtils.readBlockState(net.minecraft.core.registries.BuiltInRegistries.BLOCK, paletteTag.getCompoundOrEmpty(i));
+				if (!paletteState.isAir() && paletteState.getBlock() != net.minecraft.world.level.block.Blocks.STRUCTURE_VOID)
+					paletteBlockTypes.add(paletteState.getBlock());
+			}
+			var placeSettings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings();
+			java.util.List<net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo> infos = new java.util.ArrayList<>();
+			for (var blockType : paletteBlockTypes) {
+				infos.addAll(template.filterBlocks(net.minecraft.core.BlockPos.ZERO, placeSettings, blockType));
+			}
+			java.util.List<BlockOverlayTreeStructureBlock> blocks = new java.util.ArrayList<>();
+			int minX = Integer.MAX_VALUE;
+			int maxX = Integer.MIN_VALUE;
+			int minY = Integer.MAX_VALUE;
+			int maxY = Integer.MIN_VALUE;
+			int minZ = Integer.MAX_VALUE;
+			int maxZ = Integer.MIN_VALUE;
+			for (var info : infos) {
+				if (info.state().isAir())
+					continue;
+				blocks.add(new BlockOverlayTreeStructureBlock(info.pos(), info.state()));
+				minX = Math.min(minX, info.pos().getX());
+				maxX = Math.max(maxX, info.pos().getX());
+				minY = Math.min(minY, info.pos().getY());
+				maxY = Math.max(maxY, info.pos().getY());
+				minZ = Math.min(minZ, info.pos().getZ());
+				maxZ = Math.max(maxZ, info.pos().getZ());
+			}
+			if (blocks.isEmpty()) {
+				return BLOCK_OVERLAY_EMPTY_TREE_STRUCTURE;
+			}
+			// Center on the structure's own declared size (the capture region, always a symmetric
+			// square around the trunk), NOT the bounding box of actual non-air blocks - a lopsided
+			// canopy (random leaf spread) would otherwise pull the center away from the trunk.
+			net.minecraft.core.Vec3i declaredSize = template.getSize();
+			double centerX = declaredSize.getX() / 2.0;
+			double centerZ = declaredSize.getZ() / 2.0;
+			int maxDimension = Math.max(maxX - minX + 1, Math.max(maxY - minY + 1, maxZ - minZ + 1));
+			return new BlockOverlayTreeStructureData(java.util.List.copyOf(blocks), centerX, centerZ, minY, maxY, maxDimension);
+		} catch (Exception exception) {
+			com.itmecasey.skyblockresources.SkyblockResourcesMod.LOGGER.warn("Failed to load tree structure '{}'", structureName, exception);
+			return BLOCK_OVERLAY_EMPTY_TREE_STRUCTURE;
+		}
 	}
 
 	// The sprite lookup (collectParts + quad scan) and light lookup are non-trivial CPU work; redoing
@@ -875,6 +896,7 @@ public class TreeGeneratorOverlay {
 				}
 			}
 		}
+		ShowGeneratorResource.renderOutputHighlight(event, minecraft, position);
 	}
 
 	private static String nbtString(LevelAccessor world, BlockPos pos, String path) {

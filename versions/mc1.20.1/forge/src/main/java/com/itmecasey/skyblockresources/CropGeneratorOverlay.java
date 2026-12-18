@@ -1100,6 +1100,7 @@ public class CropGeneratorOverlay {
 				}
 			}
 		}
+		ShowGeneratorResource.renderOutputHighlight(event, minecraft, position);
 	}
 
 	private static String nbtString(LevelAccessor world, BlockPos pos, String path) {

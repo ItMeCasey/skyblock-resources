@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farm_and_charm"
+    }
+  ],
+  "type": "skyblock_resources:crop_drops",
+  "seed": "farm_and_charm:wild_tomatoes",
+  "soil": "#skyblock_resources:crop_soils",
+  "generator": "#skyblock_resources:crop_generators",
+  "outputs": {
+    "id": "farm_and_charm:tomato",
+    "count": 2
+  },
+  "drops": [
+    {
+      "id": "farm_and_charm:tomato",
+      "min": 2,
+      "max": 5,
+      "chance": 0.864
+    },
+    {
+      "id": "farm_and_charm:tomato_seeds",
+      "min": 1,
+      "chance": 0.136
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

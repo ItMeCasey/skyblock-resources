@@ -40,7 +40,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 public final class BeiTour {
 	private static final String MODE = String.valueOf(System.getenv("SKYRES_SHOTS")).toLowerCase();
 	/** "bei" opens the viewer's recipe popups; "overlay" looks at our generators for an in-world info overlay. */
-	private static final boolean ENABLED = MODE.equals("bei") || MODE.equals("overlay") || MODE.equals("viewer") || MODE.equals("work");
+	private static final boolean ENABLED = MODE.equals("bei") || MODE.equals("overlay") || MODE.equals("viewer") || MODE.equals("work") || MODE.equals("highlight");
 	/** Names the frames: skyres_<label>_<view>.png (the viewer or overlay mod being checked). */
 	private static final String LABEL = System.getenv("SKYRES_LABEL") == null ? MODE : System.getenv("SKYRES_LABEL");
 	private static final String WORLD = "skyres_shots";
@@ -62,6 +62,7 @@ public final class BeiTour {
 	private static int idle;
 	private static int wait;
 	private static int ticks;
+	private static boolean holdShift;
 
 	private BeiTour() {
 	}
@@ -80,6 +81,9 @@ public final class BeiTour {
 			}
 			if (minecraft.mouseHandler.isMouseGrabbed()) {
 				minecraft.mouseHandler.releaseMouse();
+			}
+			if (holdShift) {
+				minecraft.options.keyShift.setDown(true);
 			}
 			switch (stage) {
 				case WAITING_FOR_MENU -> waitForMenu(minecraft);
@@ -163,6 +167,10 @@ public final class BeiTour {
 		}
 		if (MODE.equals("work")) {
 			workPlan();
+			return;
+		}
+		if (MODE.equals("highlight")) {
+			highlightPlan();
 			return;
 		}
 		then(0, () -> server("difficulty peaceful", "time set noon", "gamemode survival @a"));
@@ -257,6 +265,52 @@ public final class BeiTour {
 		then(20, () -> server("tp @p " + (at[0] + 0.5) + " " + at[1] + " " + (at[2] + 0.5) + " 0 28"));
 		shoot("work", 60);
 		then(40, () -> {
+			SkyblockResourcesMod.LOGGER.info("SKYRES-SHOTS DONE");
+			quit();
+		});
+	}
+
+	private static void highlightPlan() {
+		final int[] at = new int[3];
+		then(0, () -> SkyblockResourcesMod.LOGGER.info("SKYRES-SHOTS waiting for the player to land"));
+		then(120, () -> {
+			at[0] = (int) Math.floor(player().getX());
+			at[1] = (int) Math.floor(player().getY());
+			at[2] = (int) Math.floor(player().getZ());
+			server("difficulty peaceful", "time set noon", "gamemode survival @a");
+		});
+		then(10, () -> {
+			String box = (at[0] - 5) + " " + at[1] + " " + (at[2] - 1) + " " + (at[0] + 5) + " " + (at[1] + 4) + " " + (at[2] + 5);
+			String floor = (at[0] - 5) + " " + (at[1] - 1) + " " + (at[2] - 1) + " " + (at[0] + 5) + " " + (at[1] - 1) + " " + (at[2] + 5);
+			server("fill " + box + " air", "fill " + floor + " stone",
+					"setblock " + (at[0] - 3) + " " + at[1] + " " + (at[2] + 3) + " skyblock_resources:wooden_generator",
+					"setblock " + (at[0] - 1) + " " + at[1] + " " + (at[2] + 3) + " skyblock_resources:diamond_generator",
+					"setblock " + (at[0] + 1) + " " + at[1] + " " + (at[2] + 3) + " skyblock_resources:wooden_tree_generator",
+					"setblock " + (at[0] + 3) + " " + at[1] + " " + (at[2] + 3) + " skyblock_resources:wooden_crop_generator");
+		});
+		clickWith(at, -3, "minecraft:cobblestone");
+		clickWith(at, -1, "minecraft:cobblestone");
+		clickWith(at, 1, "minecraft:oak_sapling");
+		clickWith(at, 3, "minecraft:farmland");
+		clickWith(at, 3, "minecraft:wheat_seeds");
+		then(40, () -> {
+			server("data merge block " + (at[0] - 3) + " " + at[1] + " " + (at[2] + 3) + " {NeoForgeData:{output_direction:\"NORTH\",BlockDirections:{item_touched_north:1b,item_out_north:1b}}}",
+					"data merge block " + (at[0] - 1) + " " + at[1] + " " + (at[2] + 3) + " {NeoForgeData:{output_direction:\"UP\",BlockDirections:{item_touched_up:1b,item_out_up:1b}}}",
+					"data merge block " + (at[0] + 1) + " " + at[1] + " " + (at[2] + 3) + " {NeoForgeData:{output_direction:\"NORTH\",BlockDirections:{item_touched_north:1b,item_out_north:1b}}}",
+					"data merge block " + (at[0] + 3) + " " + at[1] + " " + (at[2] + 3) + " {NeoForgeData:{output_direction:\"WEST\",BlockDirections:{item_touched_west:1b,item_out_west:1b}}}");
+			server("clear @p", "give @p skyblock_resources:screwdriver 1");
+		});
+		then(20, () -> {
+			holdShift = true;
+			Minecraft.getInstance().options.keyShift.setDown(true);
+			server("tp @p " + (at[0] + 0.5) + " " + (at[1] + 0.3) + " " + (at[2] - 0.5) + " 0 22");
+		});
+		shoot("front", 30);
+		then(10, () -> server("tp @p " + (at[0] - 4.8) + " " + (at[1] + 1.4) + " " + (at[2] + 0.2) + " -52 24"));
+		shoot("side", 30);
+		then(20, () -> {
+			holdShift = false;
+			Minecraft.getInstance().options.keyShift.setDown(false);
 			SkyblockResourcesMod.LOGGER.info("SKYRES-SHOTS DONE");
 			quit();
 		});

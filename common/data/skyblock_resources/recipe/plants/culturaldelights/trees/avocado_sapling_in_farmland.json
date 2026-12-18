@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "culturaldelights"
+    }
+  ],
+  "type": "skyblock_resources:tree_drops",
+  "sapling": "culturaldelights:avocado_sapling",
+  "soil": "minecraft:farmland",
+  "generator": "#skyblock_resources:tree_generators",
+  "outputs": {
+    "id": "culturaldelights:avocado_log",
+    "count": 1
+  },
+  "drops": [
+    {
+      "id": "culturaldelights:avocado_log",
+      "min": 1
+    },
+    {
+      "id": "culturaldelights:avocado_sapling",
+      "min": 1,
+      "max": 5,
+      "chance": 0.61
+    },
+    {
+      "id": "minecraft:stick",
+      "min": 1,
+      "max": 4,
+      "chance": 0.292
+    },
+    {
+      "id": "culturaldelights:avocado",
+      "min": 1,
+      "max": 2,
+      "chance": 0.074
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

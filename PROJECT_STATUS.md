@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-11-13
-Summary: Skyblock Resources 2026.11.4 is released; 2026.11.5 (all ten builds, not pushed) adds optional ModJS scripting and removes the screwdriver tooltip hint; open: CI for the other builds and the banner upload (Casey).
+Updated: 2026-12-18
+Summary: Skyblock Resources 2026.12.1 prepares all 18 builds (1.20.1–26.4 across Forge, NeoForge, and Fabric) with translucent blue output highlights, oak fallback and 26.4 Poplar tree structures, promoted common recipes, and 14 new scanned mod integrations (53 tree NBTs).
 Spend: none
 
 ## Done
@@ -63,6 +63,8 @@ Spend: none
 - [x] Hints removed: the screwdriver tooltip line and the wrong-tier explanation; the CurseForge description no longer has install, "Tested" or how-to text (w:1)
 
 ## Release
+- [ ] Release 2026.12.1 built: all 18 builds (`1.20.1`–`26.4` x Forge/NeoForge/Fabric) pass `build` CI on `main` (w:3)
+- [ ] Release 2026.12.1 live: tagged `v2026.12.1` and uploaded all 18 jars to GitHub prerelease and CurseForge (w:3)
 - [~] 26.3 hotfix 2026.11.4 (Forge and NeoForge 26.3 only): Biomes O' Plenty 26.3 recipes that named missing items are removed or remapped in `overrides/26.3`; both jars build and pass the self-test; tagged v2026.11.4 and uploaded 2026-11-12; load check in the Barely a Mod Pack still pending (w:1)
 - [x] Version 2026.11.2 set on all six builds, changelog and CurseForge description updated (w:1)
 - [x] Release 2026.11.2: pushed, CI green, tagged v2026.11.2, six jars on CurseForge as beta (w:2)

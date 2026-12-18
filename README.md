@@ -8,13 +8,14 @@ Resource generators, tree generators and crop generators for skyblock packs. Eac
 
 ## Supported versions
 
-| Minecraft | NeoForge | Forge |
-|---|---|---|
-| 26.3 | yes | yes |
-| 26.2 | yes | yes |
-| 26.1.2 | yes | yes |
-| 1.21.1 | yes | yes |
-| 1.20.1 | yes | yes |
+| Minecraft | NeoForge | Forge | Fabric |
+|---|---|---|---|
+| 26.4 | yes | yes | yes |
+| 26.3 | yes | yes | yes |
+| 26.2 | yes | yes | yes |
+| 26.1.2 | yes | yes | yes |
+| 1.21.1 | yes | yes | yes |
+| 1.20.1 | yes | yes | yes |
 
 Forge and NeoForge are separate builds. On 1.20.1 a Forge build also runs on NeoForge, but from 1.21.1 on each loader needs its own build.
 

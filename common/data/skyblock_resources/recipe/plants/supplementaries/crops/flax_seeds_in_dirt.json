@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "supplementaries"
+    }
+  ],
+  "type": "skyblock_resources:crop_drops",
+  "seed": "supplementaries:flax_seeds",
+  "soil": "#skyblock_resources:crop_soils",
+  "generator": "#skyblock_resources:crop_generators",
+  "outputs": {
+    "id": "supplementaries:flax",
+    "count": 1
+  },
+  "drops": [
+    {
+      "id": "supplementaries:flax",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "id": "supplementaries:flax_seeds",
+      "min": 1,
+      "max": 3,
+      "chance": 0.8
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

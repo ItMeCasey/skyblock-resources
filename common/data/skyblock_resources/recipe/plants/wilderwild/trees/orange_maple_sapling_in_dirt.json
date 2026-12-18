@@ -1,0 +1,38 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "wilderwild"
+    }
+  ],
+  "type": "skyblock_resources:tree_drops",
+  "sapling": "wilderwild:orange_maple_sapling",
+  "soil": "#skyblock_resources:base_soils",
+  "generator": "#skyblock_resources:tree_generators",
+  "outputs": {
+    "id": "wilderwild:maple_log",
+    "count": 1
+  },
+  "drops": [
+    {
+      "id": "wilderwild:maple_log",
+      "min": 1
+    },
+    {
+      "id": "wilderwild:orange_maple_sapling",
+      "min": 1,
+      "max": 4,
+      "chance": 0.638
+    },
+    {
+      "id": "minecraft:stick",
+      "min": 1,
+      "max": 4,
+      "chance": 0.312
+    }
+  ],
+  "duration": 1000,
+  "category": [
+    "misc"
+  ]
+}

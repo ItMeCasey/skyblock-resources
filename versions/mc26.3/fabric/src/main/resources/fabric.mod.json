@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "skyblock_resources",
+  "version": "2026.12.1",
+  "name": "Skyblock Resources",
+  "description": "Resource, tree, and crop generators for skyblock worlds.",
+  "authors": ["ItMeCasey"],
+  "license": "GPL-3.0-only",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.itmecasey.skyblockresources.SkyblockResourcesMod"],
+    "client": ["com.itmecasey.skyblockresources.ClientSetup"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
