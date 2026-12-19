@@ -62,7 +62,7 @@ repositories {
             name = 'ItMeCasey mirror'
             url = 'https://itmecasey.com/maven'
             credentials { username = imcUser; password = imcPass }
-            content { includeGroup 'curse.maven' }
+            content { includeGroup 'curse.maven'; includeGroup 'com.itmecasey' }
         }
     }
     maven {
@@ -97,8 +97,8 @@ dependencies {
     // -PmodjsJar=<path> adds a local ModJS jar to the dev runs, to try the scripting bridge for real.
     if (project.hasProperty('modjsJar')) runtimeOnly files(project.property('modjsJar'))
     // SMWTI and BEI: only their API jars are compiled against.
-    compileOnly files('libs/smwti-neoforge-26.4-2026.12.1.jar')
-    compileOnly files('libs/bei-neoforge-26.4-2026.12.4-api.jar')
+    compileOnly 'com.itmecasey:smwti:26.4-neoforge-2026.12.1'
+    compileOnly 'com.itmecasey:bei-api:26.4-neoforge-2026.12.4'
     // REI, JEI and Jade: compiled against only, never required. REI needs Cloth Config and Architectury at run time.
     compileOnly 'maven.modrinth:rei:uwE0PJmc'
     compileOnly 'maven.modrinth:cloth-config:GchRXPnb'

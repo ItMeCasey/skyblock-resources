@@ -76,7 +76,7 @@ repositories {
             name = 'ItMeCasey mirror'
             url = 'https://itmecasey.com/maven'
             credentials { username = imcUser; password = imcPass }
-            content { includeGroup 'curse.maven' }
+            content { includeGroup 'curse.maven'; includeGroup 'com.itmecasey' }
         }
     }
     maven { url 'https://maven.minecraftforge.net' }
@@ -114,7 +114,7 @@ dependencies {
     // -PjadeCheck leaves SMWTI out of the dev client and puts Jade in, so an overlay check shows one overlay mod.
     if (!project.hasProperty('jadeCheck')) runtimeOnly fg.deobf('curse.maven:smwti-1781438:9423201')
     // BEI (Barely Enough Items), a recipe viewer of ours. Only its API is compiled against, from the jar in libs.
-    compileOnly files('libs/bei-forge-1.20.1-2026.11.4-api.jar')
+    compileOnly 'com.itmecasey:bei-api:1.20.1-forge-2026.11.7'
     // REI and EMI, the other recipe viewers: compiled against only, never required. REI needs Cloth Config and Architectury at run time.
     compileOnly fg.deobf('maven.modrinth:rei:IoS2AjPk')
     compileOnly fg.deobf('maven.modrinth:cloth-config:t8TXrZvZ')

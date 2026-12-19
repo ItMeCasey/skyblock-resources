@@ -76,7 +76,7 @@ repositories {
             name = 'ItMeCasey mirror'
             url = 'https://itmecasey.com/maven'
             credentials { username = imcUser; password = imcPass }
-            content { includeGroup 'curse.maven' }
+            content { includeGroup 'curse.maven'; includeGroup 'com.itmecasey' }
         }
     }
     minecraft.mavenizer(it)
@@ -104,6 +104,6 @@ dependencies {
     annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.5'
 
     // SMWTI and BEI: only their API jars are compiled against.
-    compileOnly files('libs/smwti-forge-26.2-2026.11.3.jar')
-    compileOnly files('libs/bei-forge-26.2-2026.11.4-api.jar')
+    compileOnly 'com.itmecasey:smwti:26.2-forge-2026.11.3'
+    compileOnly 'com.itmecasey:bei-api:26.2-forge-2026.11.7'
 }
