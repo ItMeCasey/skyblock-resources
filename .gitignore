@@ -9,3 +9,31 @@ out/
 devlibs/
 .vscode/
 run-gametest/
+
+# Build, IDE, and runtime outputs
+run-data/
+runs/
+logs/
+crash-reports/
+dist/
+release/
+bin/
+*.launch
+__pycache__/
+*.pyc
+
+# Agent worktrees, scratchpads, temp scripts, and review artifacts
+.claude/
+worktrees/
+local-maven/
+scratch/
+scratchpad/
+tmp/
+temp/
+*.tmp
+*.bak
+*_tmp.py
+*_scratch.py
+docs/frames/
+frames/
+sound-review/
