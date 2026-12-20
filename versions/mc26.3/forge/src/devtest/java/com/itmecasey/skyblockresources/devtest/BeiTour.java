@@ -200,8 +200,23 @@ public final class BeiTour {
 					"setblock " + (at[0] + 3) + " " + at[1] + " " + (at[2] + 3) + " skyblock_resources:wooden_crop_generator");
 		});
 		clickWith(at, -3, "minecraft:cobblestone");
+		clickWith(at, 0, "minecraft:dirt");
 		clickWith(at, 0, "minecraft:oak_sapling");
+		clickWith(at, 3, "minecraft:farmland");
 		clickWith(at, 3, "minecraft:wheat_seeds");
+		then(80, () -> {
+			logSyncState(at[0] - 3, at[1], at[2] + 3, "wooden_generator");
+			logSyncState(at[0], at[1], at[2] + 3, "wooden_tree_generator");
+			logSyncState(at[0] + 3, at[1], at[2] + 3, "wooden_crop_generator");
+			try {
+				Class<?> api = Class.forName("com.itmecasey.smwti.api.SmwtiApi");
+				Object list = api.getMethod("blockProviders").invoke(null);
+				int count = ((java.util.Collection<?>) list).size();
+				SkyblockResourcesMod.LOGGER.info("SKYRES-DIAG SmwtiApi.blockProviders().size()={}", count);
+			} catch (Throwable t) {
+				SkyblockResourcesMod.LOGGER.warn("SKYRES-DIAG failed to query SmwtiApi", t);
+			}
+		});
 		lookAndShoot(at, -3, "generator");
 		lookAndShoot(at, 0, "tree_generator");
 		lookAndShoot(at, 3, "crop_generator");
@@ -209,6 +224,26 @@ public final class BeiTour {
 			SkyblockResourcesMod.LOGGER.info("SKYRES-SHOTS DONE");
 			quit();
 		});
+	}
+
+	private static void logSyncState(int x, int y, int z, String name) {
+		BlockPos pos = new BlockPos(x, y, z);
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.level != null) {
+			net.minecraft.world.level.block.entity.BlockEntity cbe = mc.level.getBlockEntity(pos);
+			SkyblockResourcesMod.LOGGER.info("SKYRES-DIAG CLIENT {}: be={} data={} progress={}", name, cbe == null ? "null" : cbe.getClass().getSimpleName(),
+					cbe == null ? "null" : com.itmecasey.skyblockresources.loader.PersistentData.of(cbe),
+					cbe == null ? "null" : com.itmecasey.skyblockresources.machine.MachineHelpers.progress(cbe));
+		}
+		MinecraftServer server = mc.getSingleplayerServer();
+		if (server != null) {
+			server.execute(() -> {
+				net.minecraft.world.level.block.entity.BlockEntity sbe = server.overworld().getBlockEntity(pos);
+				SkyblockResourcesMod.LOGGER.info("SKYRES-DIAG SERVER {}: be={} data={} progress={}", name, sbe == null ? "null" : sbe.getClass().getSimpleName(),
+						sbe == null ? "null" : com.itmecasey.skyblockresources.loader.PersistentData.of(sbe),
+						sbe == null ? "null" : com.itmecasey.skyblockresources.machine.MachineHelpers.progress(sbe));
+			});
+		}
 	}
 
 	// --- Do the generators work: SKYRES_SHOTS=work ----------------------------------------------------------------

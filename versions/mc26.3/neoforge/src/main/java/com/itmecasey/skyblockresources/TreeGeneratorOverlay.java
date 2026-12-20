@@ -443,6 +443,10 @@ public class TreeGeneratorOverlay {
 			try (java.io.InputStream in = foundStream) {
 				tag = net.minecraft.nbt.NbtIo.readCompressed(in, net.minecraft.nbt.NbtAccounter.unlimitedHeap());
 			}
+			tag = net.minecraft.util.datafix.DataFixTypes.STRUCTURE.updateToCurrentVersion(
+					net.minecraft.util.datafix.DataFixers.getDataFixer(),
+					tag,
+					tag.getIntOr("DataVersion", 500));
 			var template = new net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate();
 			template.load(net.minecraft.core.registries.BuiltInRegistries.BLOCK, tag);
 			// StructureTemplate.filterBlocks(pos, settings, block) returns ONLY blocks matching that

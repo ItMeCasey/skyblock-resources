@@ -40,7 +40,7 @@ public class SkyblockResourcesSmwtiPlugin implements ISmwtiPlugin {
 			double ratio = MachineHelpers.progress(entity);
 			if (ratio <= 0)
 				return;
-			tooltip.element(Position.HEAD, new WorkElement(workingOn(entity), ratio));
+			tooltip.element(Position.BODY, new WorkElement(workingOn(entity), ratio));
 		});
 	}
 

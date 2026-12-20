@@ -2,6 +2,12 @@
 
 All notable changes to the **Skyblock Resources** mod will be documented in this file.
 
+## [2026.12.3] - 2026-12-20 (13 builds: Forge & NeoForge 1.20.1–26.4, Fabric 26.3)
+
+### Fixed
+- **Missing tree-growing animation on Minecraft 26.3 (`Forge`, `NeoForge`, `Fabric`):** `TreeGeneratorOverlay` now runs `DataFixTypes.STRUCTURE.updateToCurrentVersion(...)` when loading legacy `.nbt` tree structures so `NbtUtils.readBlockState` (which switched from `"Name"`/`"Properties"` to `"id"`/`"properties"` in MC `26.3`) reads every palette block instead of turning the tree into air.
+- **SMWTI compact-mode visibility (all 12 `Forge` & `NeoForge` builds):** Moved the generator progress bar and active item label from `Position.HEAD` to `Position.BODY` so SMWTI continues to display them when compact mode is enabled (normal mode renders identically).
+
 ## [2026.12.2] - 2026-12-18 (all 18 builds)
 
 ### Removed

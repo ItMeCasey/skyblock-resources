@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-18
-Summary: Skyblock Resources 2026.12.2 is released across all 18 builds (1.20.1–26.4 x Forge, NeoForge, and Fabric) after closing issue #2 and removing unreachable legacy generator-destroy procedures, plantTree display spawner, and unused GLOBAL_* map variables.
+Updated: 2026-12-20
+Summary: Skyblock Resources 2026.12.3 prepares 13 updated builds fixing missing tree animations on MC 26.3 (DataFixTypes.STRUCTURE) and moving SMWTI generator progress/label to Position.BODY for compact mode.
 Spend: none
 
 ## Done
@@ -63,6 +63,8 @@ Spend: none
 - [x] Hints removed: the screwdriver tooltip line and the wrong-tier explanation; the CurseForge description no longer has install, "Tested" or how-to text (w:1)
 
 ## Release
+- [ ] Release 2026.12.3 built: 13 changed builds pass `build` CI on `main` (w:3)
+- [ ] Release 2026.12.3 live: tagged `v2026.12.3` and uploaded 13 jars to GitHub prerelease and CurseForge (w:3)
 - [x] Release 2026.12.2 built: all 18 builds (`1.20.1`–`26.4` x Forge/NeoForge/Fabric) pass `build` CI (`50364421883`) on `main` (w:3)
 - [x] Release 2026.12.2 live: tagged `v2026.12.2` (`50365576508`), GitHub prerelease and all 18 CurseForge beta files uploaded (`10418475`–`10418502`) (w:3)
 - [x] Release 2026.12.1 built: all 18 builds (`1.20.1`–`26.4` x Forge/NeoForge/Fabric) pass `build` CI (`50359268327`) on `main` (w:3)
