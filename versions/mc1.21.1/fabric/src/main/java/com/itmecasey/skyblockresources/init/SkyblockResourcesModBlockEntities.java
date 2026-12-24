@@ -2,7 +2,6 @@ package com.itmecasey.skyblockresources.init;
 
 import java.util.List;
 
-import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.minecraft.core.Registry;
@@ -46,13 +45,13 @@ public class SkyblockResourcesModBlockEntities {
 		}
 	}
 
-	private static <T extends BlockEntity> RegistryEntry<BlockEntityType<T>> register(String registryName, RegistryEntry<Block> block, FabricBlockEntityTypeBuilder.Factory<T> supplier) {
+	private static <T extends BlockEntity> RegistryEntry<BlockEntityType<T>> register(String registryName, RegistryEntry<Block> block, java.util.function.BiFunction<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, T> supplier) {
 		return registerMulti(registryName, supplier, block.get());
 	}
 
-	private static <T extends BlockEntity> RegistryEntry<BlockEntityType<T>> registerMulti(String registryName, FabricBlockEntityTypeBuilder.Factory<T> supplier, Block... blocks) {
+	private static <T extends BlockEntity> RegistryEntry<BlockEntityType<T>> registerMulti(String registryName, java.util.function.BiFunction<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, T> supplier, Block... blocks) {
 		ResourceLocation id = ResourceLocation.fromNamespaceAndPath(SkyblockResourcesMod.MODID, registryName);
-		BlockEntityType<T> type = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id, FabricBlockEntityTypeBuilder.create(supplier, blocks).build());
+		BlockEntityType<T> type = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, id, BlockEntityType.Builder.of(supplier::apply, blocks).build(null));
 		return new RegistryEntry<>(id, type);
 	}
 }
