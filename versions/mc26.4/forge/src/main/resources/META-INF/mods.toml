@@ -4,7 +4,7 @@ license="GNU General Public License version 3 (GPLv3)"
 
 [[mods]]
 modId="skyblock_resources"
-version="2026.12.3"
+version="2026.12.4"
 displayName="Skyblock Resources"
 displayURL="https://github.com/ItMeCasey"
 credits="ItMeCasey"
@@ -13,7 +13,7 @@ authors="ItMeCasey"
 [[dependencies.skyblock_resources]]
     modId="forge"
     mandatory=true
-    versionRange="[67,)"
+    versionRange="[67.0.3,)"
     ordering="NONE"
     side="BOTH"
 
