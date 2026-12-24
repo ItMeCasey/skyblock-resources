@@ -909,8 +909,8 @@ public class CropGeneratorOverlay {
 					_poseStack.scale((float) _scale, (float) _scale, 1.0f);
 					boolean _flipWinding = _side == Direction.UP || _side == Direction.DOWN;
 					var _renderType = _a >= 255
-							? blockOverlayTextureRenderTypeOpaque(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS)
-							: blockOverlayTextureRenderType(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS);
+							? blockOverlayTextureRenderTypeOpaque(_finalSprite.atlasLocation())
+							: blockOverlayTextureRenderType(_finalSprite.atlasLocation());
 					try {
 						OverlayRender.submitCustomGeometry(_poseStack, _renderType, (_pose, _consumer) -> {
 							if (_flipWinding) {
@@ -992,8 +992,8 @@ public class CropGeneratorOverlay {
 					_poseStack.scale((float) _scale, (float) _scale, 1.0f);
 					boolean _flipWinding = _side == Direction.UP || _side == Direction.DOWN;
 					var _renderType = _a >= 255
-							? blockOverlayTextureRenderTypeOpaque(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS)
-							: blockOverlayTextureRenderType(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS);
+							? blockOverlayTextureRenderTypeOpaque(_finalSprite.atlasLocation())
+							: blockOverlayTextureRenderType(_finalSprite.atlasLocation());
 					try {
 						OverlayRender.submitCustomGeometry(_poseStack, _renderType, (_pose, _consumer) -> {
 							if (_flipWinding) {
@@ -1076,8 +1076,8 @@ public class CropGeneratorOverlay {
 					_poseStack.scale((float) _scale, (float) _scale, 1.0f);
 					boolean _flipWinding = _side == Direction.UP || _side == Direction.DOWN;
 					var _renderType = _a >= 255
-							? blockOverlayTextureRenderTypeOpaque(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS)
-							: blockOverlayTextureRenderType(net.minecraft.client.renderer.texture.TextureAtlas.LOCATION_BLOCKS);
+							? blockOverlayTextureRenderTypeOpaque(_finalSprite.atlasLocation())
+							: blockOverlayTextureRenderType(_finalSprite.atlasLocation());
 					try {
 						OverlayRender.submitCustomGeometry(_poseStack, _renderType, (_pose, _consumer) -> {
 							if (_flipWinding) {

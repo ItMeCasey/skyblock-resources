@@ -4,7 +4,7 @@ plugins {
     id 'net.fabricmc.fabric-loom' version '1.17.21'
 }
 
-version = '2026.12.3'
+version = '2026.12.4'
 group = 'com.itmecasey.skyblockresources'
 
 // Jar name: skyblock_resources-fabric-<minecraft version>-<mod version>

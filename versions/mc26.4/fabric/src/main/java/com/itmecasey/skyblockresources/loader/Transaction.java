@@ -12,14 +12,20 @@ public final class Transaction implements AutoCloseable {
 		this.handle = handle;
 	}
 
+	/** The transaction the caller may already have open. Fabric offers only this call for code that takes no transaction. */
+	@SuppressWarnings("deprecation")
+	private static net.fabricmc.fabric.api.transfer.v1.transaction.Transaction current() {
+		return net.fabricmc.fabric.api.transfer.v1.transaction.Transaction.getCurrentUnsafe();
+	}
+
 	public static Transaction openRoot() {
 		return new Transaction(net.fabricmc.fabric.api.transfer.v1.transaction.Transaction.openNested(
-				net.fabricmc.fabric.api.transfer.v1.transaction.Transaction.getCurrentUnsafe()));
+				current()));
 	}
 
 	public static Transaction open(@Nullable Transaction parent) {
 		net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext base = parent != null ? parent.handle
-				: net.fabricmc.fabric.api.transfer.v1.transaction.Transaction.getCurrentUnsafe();
+				: current();
 		return new Transaction(net.fabricmc.fabric.api.transfer.v1.transaction.Transaction.openNested(base));
 	}
 

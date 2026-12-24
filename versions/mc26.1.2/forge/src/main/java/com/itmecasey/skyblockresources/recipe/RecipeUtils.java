@@ -477,7 +477,7 @@ public class RecipeUtils {
 			}
 		}
 		try {
-			for (TagKey<Item> tag : rawItem.builtInRegistryHolder().tags().toList()) {
+			for (TagKey<Item> tag : BuiltInRegistries.ITEM.wrapAsHolder(rawItem).tags().toList()) {
 				String tagPath = tag.location().getPath();
 				if (tagPath.contains("sapling")) {
 					return true;
@@ -593,7 +593,7 @@ public class RecipeUtils {
 			}
 		}
 		try {
-			for (TagKey<Item> tag : rawItem.builtInRegistryHolder().tags().toList()) {
+			for (TagKey<Item> tag : BuiltInRegistries.ITEM.wrapAsHolder(rawItem).tags().toList()) {
 				String tagPath = tag.location().getPath();
 				if (tagPath.contains("seed") || tagPath.contains("crop") || tagPath.contains("plantable")) {
 					return true;

@@ -201,6 +201,12 @@ public final class Transfer {
 		return 0;
 	}
 
+	/** Joins a transaction the caller may already have open. Fabric offers only this call for handlers that take no transaction. */
+	@SuppressWarnings("deprecation")
+	private static Transaction openTransaction() {
+		return Transaction.openNested(Transaction.getCurrentUnsafe());
+	}
+
 	private static final class FabricItemHandler implements IItemHandler {
 		private final Storage<ItemVariant> storage;
 
@@ -243,7 +249,7 @@ public final class Transfer {
 			List<StorageView<ItemVariant>> list = views();
 			if (slot < 0 || slot >= list.size())
 				return stack;
-			try (Transaction tx = Transaction.openNested(Transaction.getCurrentUnsafe())) {
+			try (Transaction tx = openTransaction()) {
 				long inserted;
 				if (list.get(slot) instanceof SingleSlotStorage<?> singleSlot) {
 					@SuppressWarnings("unchecked")
@@ -264,7 +270,7 @@ public final class Transfer {
 		ItemStack insertAny(ItemStack stack, boolean simulate) {
 			if (stack.isEmpty())
 				return ItemStack.EMPTY;
-			try (Transaction tx = Transaction.openNested(Transaction.getCurrentUnsafe())) {
+			try (Transaction tx = openTransaction()) {
 				long inserted = storage.insert(ItemVariant.of(stack), stack.getCount(), tx);
 				if (!simulate)
 					tx.commit();
@@ -283,7 +289,7 @@ public final class Transfer {
 			StorageView<ItemVariant> view = list.get(slot);
 			if (view.isResourceBlank() || view.getAmount() <= 0)
 				return ItemStack.EMPTY;
-			try (Transaction tx = Transaction.openNested(Transaction.getCurrentUnsafe())) {
+			try (Transaction tx = openTransaction()) {
 				ItemVariant variant = view.getResource();
 				long extracted = view.extract(variant, amount, tx);
 				if (!simulate)
@@ -325,7 +331,7 @@ public final class Transfer {
 		public int fill(FluidStack resource, FluidAction action) {
 			if (resource.isEmpty())
 				return 0;
-			try (Transaction tx = Transaction.openNested(Transaction.getCurrentUnsafe())) {
+			try (Transaction tx = openTransaction()) {
 				long filled = storage.insert(FluidVariant.of(resource.getFluid()), resource.getAmount() * DROPLETS, tx);
 				if (!action.simulate())
 					tx.commit();
@@ -337,7 +343,7 @@ public final class Transfer {
 		public FluidStack drain(FluidStack resource, FluidAction action) {
 			if (resource.isEmpty())
 				return FluidStack.EMPTY;
-			try (Transaction tx = Transaction.openNested(Transaction.getCurrentUnsafe())) {
+			try (Transaction tx = openTransaction()) {
 				long drained = storage.extract(FluidVariant.of(resource.getFluid()), resource.getAmount() * DROPLETS, tx);
 				if (!action.simulate())
 					tx.commit();
