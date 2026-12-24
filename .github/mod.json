@@ -22,6 +22,26 @@
   "log_gate": {
     "expected": [
       {
+        "match": "^The following entities have not registered to the RegisterSpawnPlacementsEvent",
+        "reason": "another mod spawns Minecraft's allay without a placement rule"
+      },
+      {
+        "match": "^Attempted to select a dependency jar for JarJar which was passed in as source: betteradvancedtooltips",
+        "reason": "the self test loads Better Advanced Tooltips itself and inside another mod"
+      },
+      {
+        "match": "^Not all defined tags for registry .*: (forbidden_arcanus:modifier/soulbound_incompatible|c:tools/knives)$",
+        "reason": "tags other mods in the self test ask for and nothing defines; this mod names neither"
+      },
+      {
+        "match": "^Detected minecraft:ocelot that was registered with CREATURE .* biomesoplenty:",
+        "reason": "Biomes O' Plenty's own spawn list"
+      },
+      {
+        "match": "^Dev warning - Legacy Tags detected",
+        "reason": "old tags of other mods in the self test; this mod has none in the forge namespace"
+      },
+      {
         "match": "^Parsing error loading custom advancement sophisticatedstorage:.*sophisticatedbackpacks:",
         "reason": "Sophisticated Storage has unlocks for a backpack mod that is not in the self test"
       },
