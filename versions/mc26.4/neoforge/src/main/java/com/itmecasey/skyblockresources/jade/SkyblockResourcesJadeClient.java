@@ -13,6 +13,7 @@ import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.IWailaClientRegistration;
+import snownee.jade.api.config.ConfigIcon;
 import snownee.jade.api.config.IPluginConfig;
 import static com.itmecasey.skyblockresources.jade.SkyblockResourcesJadePlugin.*;
 
@@ -24,7 +25,7 @@ public final class SkyblockResourcesJadeClient {
     private SkyblockResourcesJadeClient() {}
 
     static void register(IWailaClientRegistration registration) {
-        registration.addConfig(JADE_BLOCK_PROVIDER, true);
+        registration.addConfig(JADE_BLOCK_PROVIDER, ConfigIcon.none(), true);
 
         registration.registerBlockComponent(new IBlockComponentProvider() {
             @Override
