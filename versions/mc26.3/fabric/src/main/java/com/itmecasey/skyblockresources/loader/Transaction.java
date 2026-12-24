@@ -14,7 +14,7 @@ public final class Transaction implements AutoCloseable {
 
 	/** The transaction the caller may already have open. Fabric offers only this call for code that takes no transaction. */
 	@SuppressWarnings("deprecation")
-	private static net.fabricmc.fabric.api.transfer.v1.transaction.Transaction current() {
+	private static net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext current() {
 		return net.fabricmc.fabric.api.transfer.v1.transaction.Transaction.getCurrentUnsafe();
 	}
 
