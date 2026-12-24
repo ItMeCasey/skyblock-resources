@@ -13,7 +13,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.api.distmarker.Dist;
 
 import net.minecraft.world.item.crafting.*;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 
 import com.itmecasey.skyblockresources.recipe.TreeDropsRecipe;
 import com.itmecasey.skyblockresources.recipe.SoilTypeRecipe;
@@ -25,8 +25,8 @@ import java.util.function.Supplier;
 
 @EventBusSubscriber
 public class SkyblockResourcesModRecipeTypes {
-	public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(BuiltInRegistries.RECIPE_TYPE, "skyblock_resources");
-	public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZER = DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER, "skyblock_resources");
+	public static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, "skyblock_resources");
+	public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZER = DeferredRegister.create(Registries.RECIPE_SERIALIZER, "skyblock_resources");
 	private static RecipeMap recipeMap = null;
 
 	@SubscribeEvent

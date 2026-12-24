@@ -11,14 +11,14 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 
 import com.itmecasey.skyblockresources.block.entity.*;
 import com.itmecasey.skyblockresources.SkyblockResourcesMod;
 
 @EventBusSubscriber
 public class SkyblockResourcesModBlockEntities {
-	public static final DeferredRegister<BlockEntityType<?>> REGISTRY = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, SkyblockResourcesMod.MODID);
+	public static final DeferredRegister<BlockEntityType<?>> REGISTRY = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, SkyblockResourcesMod.MODID);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WoodenGeneratorBlockEntity>> WOODEN_GENERATOR = register("wooden_generator", SkyblockResourcesModBlocks.WOODEN_GENERATOR, WoodenGeneratorBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<StoneGeneratorBlockEntity>> STONE_GENERATOR = register("stone_generator", SkyblockResourcesModBlocks.STONE_GENERATOR, StoneGeneratorBlockEntity::new);
 	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<IronGeneratorBlockEntity>> IRON_GENERATOR = register("iron_generator", SkyblockResourcesModBlocks.IRON_GENERATOR, IronGeneratorBlockEntity::new);
