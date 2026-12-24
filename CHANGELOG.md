@@ -2,6 +2,11 @@
 
 All notable changes to the **Skyblock Resources** mod will be documented in this file.
 
+## [2026.12.4] - 2026-12-23 (5 builds: Forge, NeoForge and Fabric 1.20.1, NeoForge and Fabric 1.21.1)
+
+### Fixed
+- Without Mystical Agriculture installed, the crop soils tag was dropped, so farmland did not count as a crop soil.
+
 ## [2026.12.3] - 2026-12-20 (13 builds: Forge & NeoForge 1.20.1–26.4, Fabric 26.3)
 
 ### Fixed
