@@ -32,15 +32,11 @@ public final class OverlayRender {
 	}
 
 	/**
-	 * Forge 1.21.1's RenderLevelStageEvent hands over the model-view matrix, not a PoseStack. This wraps it in a fresh
-	 * PoseStack (normal matrix from its rotation part) so the overlay code can draw as it does on NeoForge.
+	 * A fresh pose stack: while the level is drawn, Minecraft 1.21.1 already has the camera's rotation in its model-view
+	 * matrix, so it must not be applied here again.
 	 */
 	public static PoseStack poseStack(net.minecraftforge.client.event.RenderLevelStageEvent event) {
-		PoseStack stack = new PoseStack();
-		org.joml.Matrix4f view = event.getPoseStack();
-		stack.last().pose().set(view);
-		stack.last().normal().set(new org.joml.Matrix3f(view));
-		return stack;
+		return new PoseStack();
 	}
 
 	public static void flush() {
