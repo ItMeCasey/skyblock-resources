@@ -103,6 +103,8 @@
   "skyblock_resources.viewer.speed": "Duration Reduction: %s%%",
   "skyblock_resources.viewer.growth": "Drop Multiplier: %sx",
   "skyblock_resources.viewer.bonus_seed": "Bonus Seed Chance: %s%%",
+  "tag.item.c.wrench": "Wrenches",
+  "tag.item.neoforge.wrench": "Wrenches",
   "tag.item.skyblock_resources.base_soils": "Base Soils",
   "tag.item.skyblock_resources.biomesoplenty_saplings": "Biomes O' Plenty Saplings",
   "tag.item.skyblock_resources.biomeswevegone_saplings": "Biomes We've Gone Saplings",
