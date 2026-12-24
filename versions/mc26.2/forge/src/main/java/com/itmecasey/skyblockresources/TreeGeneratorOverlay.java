@@ -393,7 +393,7 @@ public class TreeGeneratorOverlay {
 		return BLOCK_OVERLAY_TREE_STRUCTURE_MODEL_PARTS_CACHE.computeIfAbsent(state, s -> {
 			var model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(s);
 			java.util.List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart> parts = new java.util.ArrayList<>();
-			model.collectParts(net.minecraft.util.RandomSource.create(42L), parts);
+			model.collectParts(net.minecraft.util.RandomSource.create(42L), parts, net.minecraftforge.client.model.data.ModelData.EMPTY);
 			return parts;
 		});
 	}
@@ -678,9 +678,9 @@ public class TreeGeneratorOverlay {
 					long _cacheKey = net.minecraft.core.BlockPos.asLong(_targetPos.getX(), _targetPos.getY(), _targetPos.getZ()) * 6L + _side.get3DDataValue();
 					var _cacheEntry = blockOverlayGetTextureCacheEntry(world, _cacheKey, () -> {
 						var _model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(_targetState);
-						net.minecraft.client.renderer.texture.TextureAtlasSprite _sprite = _model.particleMaterial().sprite();
+						net.minecraft.client.renderer.texture.TextureAtlasSprite _sprite = _model.particleMaterial(net.minecraftforge.client.model.data.ModelData.EMPTY).sprite();
 						if (_sprite == null) {
-							_sprite = _model.particleMaterial().sprite();
+							_sprite = _model.particleMaterial(net.minecraftforge.client.model.data.ModelData.EMPTY).sprite();
 						}
 						int _computedLight = net.minecraft.util.LightCoordsUtil.getLightCoords(Minecraft.getInstance().level, _targetPos.relative(_side));
 						return new BlockOverlayTextureCacheEntry(System.currentTimeMillis(), _sprite, _computedLight);
@@ -759,9 +759,9 @@ public class TreeGeneratorOverlay {
 					long _cacheKey = net.minecraft.core.BlockPos.asLong(_targetPos.getX(), _targetPos.getY(), _targetPos.getZ()) * 6L + _side.get3DDataValue();
 					var _cacheEntry = blockOverlayGetTextureCacheEntry(world, _cacheKey, () -> {
 						var _model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(_targetState);
-						net.minecraft.client.renderer.texture.TextureAtlasSprite _sprite = _model.particleMaterial().sprite();
+						net.minecraft.client.renderer.texture.TextureAtlasSprite _sprite = _model.particleMaterial(net.minecraftforge.client.model.data.ModelData.EMPTY).sprite();
 						if (_sprite == null) {
-							_sprite = _model.particleMaterial().sprite();
+							_sprite = _model.particleMaterial(net.minecraftforge.client.model.data.ModelData.EMPTY).sprite();
 						}
 						int _computedLight = net.minecraft.util.LightCoordsUtil.getLightCoords(Minecraft.getInstance().level, _targetPos.relative(_side));
 						return new BlockOverlayTextureCacheEntry(System.currentTimeMillis(), _sprite, _computedLight);
@@ -841,9 +841,9 @@ public class TreeGeneratorOverlay {
 					long _cacheKey = net.minecraft.core.BlockPos.asLong(_targetPos.getX(), _targetPos.getY(), _targetPos.getZ()) * 6L + _side.get3DDataValue();
 					var _cacheEntry = blockOverlayGetTextureCacheEntry(world, _cacheKey, () -> {
 						var _model = Minecraft.getInstance().getModelManager().getBlockStateModelSet().get(_targetState);
-						net.minecraft.client.renderer.texture.TextureAtlasSprite _sprite = _model.particleMaterial().sprite();
+						net.minecraft.client.renderer.texture.TextureAtlasSprite _sprite = _model.particleMaterial(net.minecraftforge.client.model.data.ModelData.EMPTY).sprite();
 						if (_sprite == null) {
-							_sprite = _model.particleMaterial().sprite();
+							_sprite = _model.particleMaterial(net.minecraftforge.client.model.data.ModelData.EMPTY).sprite();
 						}
 						int _computedLight = net.minecraft.util.LightCoordsUtil.getLightCoords(Minecraft.getInstance().level, _targetPos.relative(_side));
 						return new BlockOverlayTextureCacheEntry(System.currentTimeMillis(), _sprite, _computedLight);

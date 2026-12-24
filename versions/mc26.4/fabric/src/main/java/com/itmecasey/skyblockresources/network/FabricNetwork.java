@@ -7,19 +7,14 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeSerializer;
 
 import com.itmecasey.skyblockresources.SkyblockResourcesMod;
 import com.itmecasey.skyblockresources.init.SkyblockResourcesModRecipeTypes;
@@ -70,26 +65,18 @@ public final class FabricNetwork {
 			return TYPE;
 		}
 
-		@SuppressWarnings({"rawtypes", "unchecked"})
 		public void write(RegistryFriendlyByteBuf buffer) {
 			buffer.writeVarInt(recipes.size());
 			for (RecipeHolder<?> holder : recipes) {
-				RecipeSerializer serializer = holder.value().getSerializer();
-				buffer.writeIdentifier(holder.id().identifier());
-				buffer.writeIdentifier(BuiltInRegistries.RECIPE_SERIALIZER.getKey(serializer));
-				serializer.streamCodec().encode(buffer, holder.value());
+				RecipeHolder.STREAM_CODEC.encode(buffer, holder);
 			}
 		}
 
-		@SuppressWarnings({"rawtypes", "unchecked"})
 		public static RecipeSyncPayload read(RegistryFriendlyByteBuf buffer) {
 			int count = buffer.readVarInt();
 			List<RecipeHolder<?>> recipes = new ArrayList<>(count);
 			for (int i = 0; i < count; i++) {
-				Identifier id = buffer.readIdentifier();
-				RecipeSerializer serializer = BuiltInRegistries.RECIPE_SERIALIZER.getValue(buffer.readIdentifier());
-				Recipe<?> recipe = (Recipe<?>) serializer.streamCodec().decode(buffer);
-				recipes.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, id), recipe));
+				recipes.add(RecipeHolder.STREAM_CODEC.decode(buffer));
 			}
 			return new RecipeSyncPayload(recipes);
 		}

@@ -7,7 +7,7 @@ import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
@@ -20,17 +20,17 @@ import com.itmecasey.skyblockresources.network.FabricNetwork;
 public final class ClientSetup implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		BlockEntityRendererRegistry.register(SkyblockResourcesModBlockEntities.WOODEN_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
-		BlockEntityRendererRegistry.register(SkyblockResourcesModBlockEntities.STONE_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
-		BlockEntityRendererRegistry.register(SkyblockResourcesModBlockEntities.IRON_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
-		BlockEntityRendererRegistry.register(SkyblockResourcesModBlockEntities.DIAMOND_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
-		BlockEntityRendererRegistry.register(SkyblockResourcesModBlockEntities.NETHERITE_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
-		BlockEntityRendererRegistry.register(SkyblockResourcesModBlockEntities.WOODEN_TREE_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
-		BlockEntityRendererRegistry.register(SkyblockResourcesModBlockEntities.STONE_TREE_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
-		BlockEntityRendererRegistry.register(SkyblockResourcesModBlockEntities.IRON_TREE_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
-		BlockEntityRendererRegistry.register(SkyblockResourcesModBlockEntities.DIAMOND_TREE_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
-		BlockEntityRendererRegistry.register(SkyblockResourcesModBlockEntities.NETHERITE_TREE_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
-		BlockEntityRendererRegistry.register(SkyblockResourcesModBlockEntities.CROP_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
+		BlockEntityRenderers.register(SkyblockResourcesModBlockEntities.WOODEN_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
+		BlockEntityRenderers.register(SkyblockResourcesModBlockEntities.STONE_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
+		BlockEntityRenderers.register(SkyblockResourcesModBlockEntities.IRON_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
+		BlockEntityRenderers.register(SkyblockResourcesModBlockEntities.DIAMOND_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
+		BlockEntityRenderers.register(SkyblockResourcesModBlockEntities.NETHERITE_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
+		BlockEntityRenderers.register(SkyblockResourcesModBlockEntities.WOODEN_TREE_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
+		BlockEntityRenderers.register(SkyblockResourcesModBlockEntities.STONE_TREE_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
+		BlockEntityRenderers.register(SkyblockResourcesModBlockEntities.IRON_TREE_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
+		BlockEntityRenderers.register(SkyblockResourcesModBlockEntities.DIAMOND_TREE_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
+		BlockEntityRenderers.register(SkyblockResourcesModBlockEntities.NETHERITE_TREE_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
+		BlockEntityRenderers.register(SkyblockResourcesModBlockEntities.CROP_GENERATOR.get(), context -> new GeneratorOverlayRenderer());
 
 		RegisterRenderPipelinesEvent pipelines = new RegisterRenderPipelinesEvent(ClientSetup::registerPipeline);
 		CropGeneratorOverlay.onRegisterBlockOverlayPipelines(pipelines);

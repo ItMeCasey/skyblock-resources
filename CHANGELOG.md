@@ -7,6 +7,7 @@ All notable changes to the **Skyblock Resources** mod will be documented in this
 ### Fixed
 - Without Mystical Agriculture installed, the crop soils tag was dropped, so farmland did not count as a crop soil (1.20.1 and 1.21.1).
 - On Forge 1.21.1, the items, plants and text shown on generators were drawn in the wrong place when you looked around.
+- On Minecraft 26.1.2 to 26.4, the server logged a warning for every generator recipe of the mod.
 
 ### Changed
 - On Forge 26.1.2 to 26.4, the mod's messages use Forge's current network registration.

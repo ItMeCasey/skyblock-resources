@@ -3,16 +3,11 @@ package com.itmecasey.skyblockresources.network;
 import java.util.ArrayList;
 import java.util.List;
 
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraftforge.network.ChannelBuilder;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.SimpleChannel;
@@ -57,26 +52,18 @@ public final class ForgeNetwork {
 
 	/** This mod's recipes (all four types), sent to a client so it can look them up without the server's recipe manager. */
 	public record RecipeSyncMessage(List<RecipeHolder<?>> recipes) {
-		@SuppressWarnings({"rawtypes", "unchecked"})
 		public void write(RegistryFriendlyByteBuf buffer) {
 			buffer.writeVarInt(recipes.size());
 			for (RecipeHolder<?> holder : recipes) {
-				RecipeSerializer serializer = holder.value().getSerializer();
-				buffer.writeIdentifier(holder.id().identifier());
-				buffer.writeIdentifier(BuiltInRegistries.RECIPE_SERIALIZER.getKey(serializer));
-				serializer.streamCodec().encode(buffer, holder.value());
+				RecipeHolder.STREAM_CODEC.encode(buffer, holder);
 			}
 		}
 
-		@SuppressWarnings({"rawtypes", "unchecked"})
 		public static RecipeSyncMessage read(RegistryFriendlyByteBuf buffer) {
 			int count = buffer.readVarInt();
 			List<RecipeHolder<?>> recipes = new ArrayList<>(count);
 			for (int i = 0; i < count; i++) {
-				Identifier id = buffer.readIdentifier();
-				RecipeSerializer serializer = BuiltInRegistries.RECIPE_SERIALIZER.getValue(buffer.readIdentifier());
-				Recipe<?> recipe = (Recipe<?>) serializer.streamCodec().decode(buffer);
-				recipes.add(new RecipeHolder<>(ResourceKey.create(Registries.RECIPE, id), recipe));
+				recipes.add(RecipeHolder.STREAM_CODEC.decode(buffer));
 			}
 			return new RecipeSyncMessage(recipes);
 		}

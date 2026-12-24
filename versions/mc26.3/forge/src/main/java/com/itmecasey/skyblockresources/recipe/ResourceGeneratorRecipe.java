@@ -160,6 +160,12 @@ public record ResourceGeneratorRecipe(Ingredient generatorItemInput, Ingredient 
 		return false;
 	}
 
+	/** Runs in a generator, not on a crafting grid, so the recipe book has nothing to place. */
+	@Override
+	public boolean isSpecial() {
+		return true;
+	}
+
 	@Override
 	public PlacementInfo placementInfo() {
 		return PlacementInfo.NOT_PLACEABLE;
