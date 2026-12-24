@@ -124,7 +124,7 @@ public class SkyblockResourcesBeiPlugin implements IBeiPlugin {
 	private static RecipeCategory category(String path, String titleKey, ItemStack station, int inputs, int outputs) {
 		int arrowX = PAD + inputs * (SLOT + 4);
 		int outputX = arrowX + ARROW + 4;
-		RecipeCategory.Builder builder = RecipeCategory.builder(new ResourceLocation("skyblock_resources", path)).title(Component.translatable(titleKey)).station(station)
+		RecipeCategory.Builder builder = RecipeCategory.builder(ResourceLocation.fromNamespaceAndPath("skyblock_resources", path)).title(Component.translatable(titleKey)).station(station)
 				.size(outputX + outputs * SLOT + PAD, 40);
 		for (int i = 0; i < inputs; i++) {
 			builder.input(PAD + i * (SLOT + 4), 5);
@@ -136,7 +136,7 @@ public class SkyblockResourcesBeiPlugin implements IBeiPlugin {
 	}
 
 	private static RecipeCategory soilCategory() {
-		return RecipeCategory.builder(new ResourceLocation("skyblock_resources", "soil_type")).title(Component.translatable("jei.skyblock_resources.soil_type"))
+		return RecipeCategory.builder(ResourceLocation.fromNamespaceAndPath("skyblock_resources", "soil_type")).title(Component.translatable("jei.skyblock_resources.soil_type"))
 				.station(new ItemStack(Items.FARMLAND)).size(PAD + 2 * SLOT + 120, 40).input(PAD, 5).output(PAD + SLOT + 4, 5).painter(new SoilPainter()).build();
 	}
 

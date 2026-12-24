@@ -18,5 +18,33 @@
       "mkdir -p run run-gametest && echo eula=true > run/eula.txt && echo eula=true > run-gametest/eula.txt"
     ]
   },
-  "strip_from_jar": "/gametest/HeadlessSelfTest(\\$[^/]*)?\\.class$"
+  "strip_from_jar": "/gametest/HeadlessSelfTest(\\$[^/]*)?\\.class$",
+  "log_gate": {
+    "expected": [
+      {
+        "match": "^Parsing error loading recipe forbidden_arcanus:",
+        "reason": "Forbidden and Arcanus ships recipes that do not load on their own; it is only in the self test"
+      },
+      {
+        "match": "MultipleTestTracker\\.getFailedRequiredCount",
+        "reason": "the self test stops the game test server before that server has made its own tracker"
+      },
+      {
+        "match": "^Plugin dev\\.latvian\\.mods\\.kubejs\\.",
+        "reason": "KubeJS lists its own optional plugins"
+      },
+      {
+        "match": "^defineId called for: class com\\.klikli_dev\\.occultism",
+        "reason": "Occultism, only in the self test"
+      },
+      {
+        "match": "^Failed to process update information[\\s\\S]*Expected BEGIN_OBJECT but was NUMBER",
+        "reason": "an update page of another mod in the self test does not answer with JSON"
+      },
+      {
+        "match": "^Datapack tried to redefine minecraft:empty loot table",
+        "reason": "a data pack of another mod in the self test; Skyblock Resources has no such table"
+      }
+    ]
+  }
 }

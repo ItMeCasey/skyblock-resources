@@ -24,7 +24,7 @@ public class SkyblockResourcesModJeiPlugin implements IModPlugin {
 
 	@Override
 	public ResourceLocation getPluginUid() {
-		return new ResourceLocation("skyblock_resources", "jei_plugin");
+		return ResourceLocation.fromNamespaceAndPath("skyblock_resources", "jei_plugin");
 	}
 
 	@Override

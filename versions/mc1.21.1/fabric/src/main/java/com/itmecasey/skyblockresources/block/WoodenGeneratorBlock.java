@@ -82,7 +82,7 @@ public class WoodenGeneratorBlock extends Block implements SimpleWaterloggedBloc
 	}
 
 	public BlockState mirror(BlockState state, Mirror mirrorIn) {
-		return state.rotate(mirrorIn.getRotation(state.getValue(FACING)));
+		return rotate(state, mirrorIn.getRotation(state.getValue(FACING)));
 	}
 
 	@Override

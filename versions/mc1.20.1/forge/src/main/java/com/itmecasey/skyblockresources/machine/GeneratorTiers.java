@@ -129,7 +129,7 @@ public final class GeneratorTiers {
 		ItemStack generator = new ItemStack(next);
 		int kind = FAMILIES.indexOf(family);
 		if (kind == 0) {
-			ItemStack resource = new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation(NbtCompat.getStringOr(data, "resource_name", "minecraft:air"))));
+			ItemStack resource = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(NbtCompat.getStringOr(data, "resource_name", "minecraft:air"))));
 			for (ResourceGeneratorRecipe recipe : RecipeUtils.getRecipes(level, SkyblockResourcesModRecipeTypes.RESOURCEGENERATOR_TYPE.get())) {
 				if (RecipeUtils.validate(generator, recipe.generatorItemInput()) && RecipeUtils.validate(resource, recipe.resourceItemInput())) {
 					data.putDouble("duration", recipe.getDoubleResult("duration"));
@@ -139,8 +139,8 @@ public final class GeneratorTiers {
 				}
 			}
 		} else {
-			ItemStack plant = new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation(NbtCompat.getStringOr(data, "resource_name", "minecraft:air"))));
-			ItemStack soil = new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation(NbtCompat.getStringOr(data, "soil_type", "minecraft:air"))));
+			ItemStack plant = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(NbtCompat.getStringOr(data, "resource_name", "minecraft:air"))));
+			ItemStack soil = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(NbtCompat.getStringOr(data, "soil_type", "minecraft:air"))));
 			double speed = NbtCompat.getDoubleOr(data, "speed_bonus", 1.0d);
 			if (kind == 1) {
 				for (TreeDropsRecipe recipe : RecipeUtils.getRecipes(level, SkyblockResourcesModRecipeTypes.TREEDROPS_TYPE.get())) {

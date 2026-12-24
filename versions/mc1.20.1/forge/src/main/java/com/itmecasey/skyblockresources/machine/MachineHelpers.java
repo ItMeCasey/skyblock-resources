@@ -444,7 +444,7 @@ public final class MachineHelpers {
 	public static void playSound(LevelAccessor world, double x, double y, double z, String soundId, float volume) {
 		if (!(world instanceof Level level))
 			return;
-		SoundEvent sound = BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation(soundId));
+		SoundEvent sound = BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse(soundId));
 		if (level.isClientSide())
 			level.playLocalSound(x, y, z, sound, SoundSource.NEUTRAL, volume, 1, false);
 		else
@@ -600,7 +600,7 @@ public final class MachineHelpers {
 		if (be == null)
 			return Items.AIR;
 		String name = NbtCompat.getStringOr(be.getPersistentData(), "resource_name", "");
-		return BuiltInRegistries.ITEM.get(new ResourceLocation(name.toLowerCase(java.util.Locale.ENGLISH)));
+		return BuiltInRegistries.ITEM.get(ResourceLocation.parse(name.toLowerCase(java.util.Locale.ENGLISH)));
 	}
 
 	public static void setAllSidesMode(LevelAccessor level, BlockPos pos, String type, String mode) {
@@ -730,7 +730,7 @@ public final class MachineHelpers {
 		if (!isMysticalItem(seed))
 			return true;
 		ResourceLocation id = BuiltInRegistries.ITEM.getKey(soil.getItem());
-		if (id.equals(new ResourceLocation("minecraft:farmland")))
+		if (id.equals(ResourceLocation.parse("minecraft:farmland")))
 			return true;
 		return id.getNamespace().equals(MYSTICAL_NAMESPACE) && id.getPath().endsWith("_farmland");
 	}
@@ -743,7 +743,7 @@ public final class MachineHelpers {
 		String soilId = world.getBlockEntity(pos) == null ? "" : NbtCompat.getStringOr(world.getBlockEntity(pos).getPersistentData(), "soil_type", "");
 		if (soilId.isEmpty() || soilId.equals("empty"))
 			return 0.0;
-		ItemStack soil = new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation(soilId)));
+		ItemStack soil = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(soilId)));
 		double chance = 0.0;
 		if (world instanceof Level level) {
 			for (SoilTypeRecipe recipe : RecipeUtils.getRecipes(level, SkyblockResourcesModRecipeTypes.SOILTYPE_TYPE.get())) {

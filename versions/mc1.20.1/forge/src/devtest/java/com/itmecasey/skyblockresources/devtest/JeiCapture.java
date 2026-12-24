@@ -12,7 +12,7 @@ public class JeiCapture implements IModPlugin {
 
 	@Override
 	public ResourceLocation getPluginUid() {
-		return new ResourceLocation("skyblock_resources", "devtest_capture");
+		return ResourceLocation.fromNamespaceAndPath("skyblock_resources", "devtest_capture");
 	}
 
 	@Override

@@ -35,7 +35,7 @@ public class TreeGeneratorOnBlockRightclickedProcedure {
 		if (direction == null || entity == null)
 			return;
 		ItemStack ItemType = ItemStack.EMPTY;
-		if ((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).is(ItemTags.create(new ResourceLocation("c:wrench"))) && ClientKeys.controlDown()) {
+		if ((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).is(ItemTags.create(ResourceLocation.parse("c:wrench"))) && ClientKeys.controlDown()) {
 			if (entity instanceof ServerPlayer _player)
 				_player.sendSystemMessage(Component.literal((Component.translatable("skyblock_resources.output_direction_changed").getString() + "\u00A72" + ("" + direction).toUpperCase() + "\u00A7r")), true);
 			if (!world.isClientSide()) {
@@ -129,7 +129,7 @@ public class TreeGeneratorOnBlockRightclickedProcedure {
 					}
 					return recipeValid;
 				}
-			}.isRecipeValid((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY), new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation(((new Object() {
+			}.isRecipeValid((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY), new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(((new Object() {
 				public String getValue(net.minecraft.world.level.LevelAccessor world, net.minecraft.core.BlockPos pos, String path) {
 					net.minecraft.world.level.block.entity.BlockEntity be = world.getBlockEntity(pos);
 					if (be == null)
@@ -190,7 +190,7 @@ public class TreeGeneratorOnBlockRightclickedProcedure {
 									}
 									return result;
 								}
-							}.getResult((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY), new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation(((new Object() {
+							}.getResult((entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY), new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(((new Object() {
 								public String getValue(net.minecraft.world.level.LevelAccessor world, net.minecraft.core.BlockPos pos, String path) {
 									net.minecraft.world.level.block.entity.BlockEntity be = world.getBlockEntity(pos);
 									if (be == null)
@@ -253,9 +253,9 @@ public class TreeGeneratorOnBlockRightclickedProcedure {
 				}
 				if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {
-						_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("block.note_block.chime")), SoundSource.NEUTRAL, (float) 0.3, 1);
+						_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("block.note_block.chime")), SoundSource.NEUTRAL, (float) 0.3, 1);
 					} else {
-						_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("block.note_block.chime")), SoundSource.NEUTRAL, (float) 0.3, 1, false);
+						_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("block.note_block.chime")), SoundSource.NEUTRAL, (float) 0.3, 1, false);
 					}
 				}
 				(entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
@@ -305,9 +305,9 @@ public class TreeGeneratorOnBlockRightclickedProcedure {
 				}
 				if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {
-						_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("entity.villager.no")), SoundSource.NEUTRAL, (float) 0.3, 1);
+						_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.villager.no")), SoundSource.NEUTRAL, (float) 0.3, 1);
 					} else {
-						_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("entity.villager.no")), SoundSource.NEUTRAL, (float) 0.3, 1, false);
+						_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.villager.no")), SoundSource.NEUTRAL, (float) 0.3, 1, false);
 					}
 				}
 			}
@@ -454,9 +454,9 @@ public class TreeGeneratorOnBlockRightclickedProcedure {
 				}
 				if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {
-						_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("block.note_block.chime")), SoundSource.NEUTRAL, (float) 0.3, 1);
+						_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("block.note_block.chime")), SoundSource.NEUTRAL, (float) 0.3, 1);
 					} else {
-						_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("block.note_block.chime")), SoundSource.NEUTRAL, (float) 0.3, 1, false);
+						_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("block.note_block.chime")), SoundSource.NEUTRAL, (float) 0.3, 1, false);
 					}
 				}
 				(entity instanceof LivingEntity _livEnt ? _livEnt.getMainHandItem() : ItemStack.EMPTY).shrink(1);
@@ -506,9 +506,9 @@ public class TreeGeneratorOnBlockRightclickedProcedure {
 				}
 				if (world instanceof Level _level) {
 					if (!_level.isClientSide()) {
-						_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("entity.villager.no")), SoundSource.NEUTRAL, (float) 0.3, 1);
+						_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.villager.no")), SoundSource.NEUTRAL, (float) 0.3, 1);
 					} else {
-						_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("entity.villager.no")), SoundSource.NEUTRAL, (float) 0.3, 1, false);
+						_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.villager.no")), SoundSource.NEUTRAL, (float) 0.3, 1, false);
 					}
 				}
 			}
@@ -518,9 +518,9 @@ public class TreeGeneratorOnBlockRightclickedProcedure {
 					if (world.isClientSide()) {
 						if (world instanceof Level _level) {
 							if (!_level.isClientSide()) {
-								_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("entity.item.pickup")), SoundSource.NEUTRAL, 1, 1);
+								_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.item.pickup")), SoundSource.NEUTRAL, 1, 1);
 							} else {
-								_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("entity.item.pickup")), SoundSource.NEUTRAL, 1, 1, false);
+								_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.item.pickup")), SoundSource.NEUTRAL, 1, 1, false);
 							}
 						}
 					}
@@ -530,9 +530,9 @@ public class TreeGeneratorOnBlockRightclickedProcedure {
 					if (world.isClientSide()) {
 						if (world instanceof Level _level) {
 							if (!_level.isClientSide()) {
-								_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("entity.item.pickup")), SoundSource.NEUTRAL, 1, 1);
+								_level.playSound(null, BlockPos.containing(x, y, z), BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.item.pickup")), SoundSource.NEUTRAL, 1, 1);
 							} else {
-								_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("entity.item.pickup")), SoundSource.NEUTRAL, 1, 1, false);
+								_level.playLocalSound(x, y, z, BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.item.pickup")), SoundSource.NEUTRAL, 1, 1, false);
 							}
 						}
 					}

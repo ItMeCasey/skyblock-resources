@@ -36,7 +36,7 @@ public abstract class AbstractJeiCategory<T> implements IRecipeCategory<T> {
 		if (id == null || id.trim().isEmpty()) {
 			return helper.createBlankDrawable(width, height);
 		}
-		var bid = new ResourceLocation("skyblock_resources", "textures/screens/" + id + ".png");
+		var bid = ResourceLocation.fromNamespaceAndPath("skyblock_resources", "textures/screens/" + id + ".png");
 		return helper.createDrawable(bid, u, v, width, height);
 	}
 

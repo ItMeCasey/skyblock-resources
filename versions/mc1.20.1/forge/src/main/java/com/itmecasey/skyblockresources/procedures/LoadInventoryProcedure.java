@@ -39,7 +39,7 @@ public class LoadInventoryProcedure {
 
 		if (world instanceof ServerLevel serverLevel && serverLevel.getBlockEntity(pos) instanceof Container container) {
 			String resourceName = NbtCompat.getStringOr(blockEntity.getPersistentData(), "resource_name", "");
-			ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation(resourceName.toLowerCase(Locale.ENGLISH))));
+			ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(resourceName.toLowerCase(Locale.ENGLISH))));
 			stack.setCount((int) (itemFromBlockInventory(world, pos, 0).getCount() + blocksToGet));
 			container.setItem(0, stack);
 		}

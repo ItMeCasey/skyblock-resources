@@ -49,7 +49,7 @@ public class TreeGeneratorOverlay {
 			java.util.Set<net.minecraft.world.level.block.Block> set = new HashSet<>();
 			for (String bid : java.util.List.of("skyblock_resources:wooden_tree_generator", "skyblock_resources:stone_tree_generator", "skyblock_resources:iron_tree_generator", "skyblock_resources:diamond_tree_generator",
 					"skyblock_resources:netherite_tree_generator")) {
-				var b = BuiltInRegistries.BLOCK.get(new ResourceLocation(bid));
+				var b = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(bid));
 				if (b != null)
 					set.add(b);
 			}
@@ -805,7 +805,7 @@ public class TreeGeneratorOverlay {
 					int _g = Math.max(0, Math.min(255, Math.round(255.0f * (1.0f - _tintAlpha) + (float) _gTint * _tintAlpha)));
 					int _b = Math.max(0, Math.min(255, Math.round(255.0f * (1.0f - _tintAlpha) + (float) _bTint * _tintAlpha)));
 					int _a = (int) (Math.max(0.0f, Math.min(1.0f, (float) 1)) * 255.0f);
-					var _targetState = BuiltInRegistries.BLOCK.get(new ResourceLocation(((nbtString(world, BlockPos.containing(x, y, z), "soil_type"))).toLowerCase(java.util.Locale.ENGLISH))).defaultBlockState();
+					var _targetState = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(((nbtString(world, BlockPos.containing(x, y, z), "soil_type"))).toLowerCase(java.util.Locale.ENGLISH))).defaultBlockState();
 					if (!_targetState.isAir()) {
 					String _blockSideStr = "UP";
 					net.minecraft.core.BlockPos _targetPos = BlockPos.containing(x, y, z);

@@ -35,7 +35,7 @@ public class SkyblockResourcesReiPlugin implements REIClientPlugin {
 	private static final int TEXT = 0xFF606060;
 
 	private static CategoryIdentifier<SkyDisplay> id(ViewerCards.Kind kind) {
-		return CategoryIdentifier.of(new ResourceLocation("skyblock_resources", kind.path()));
+		return CategoryIdentifier.of(ResourceLocation.fromNamespaceAndPath("skyblock_resources", kind.path()));
 	}
 
 	@Override

@@ -20,7 +20,7 @@ public class PlaceOutputItemsProcedure {
 		BlockPos target = getOutputPosition(x, y, z, output_direction);
 		double remainingItems = number_of_items;
 		for (int slot = 0; slot < getBlockInventorySlotCount(world, target) && remainingItems > 0; slot++) {
-			Item resourceItem = BuiltInRegistries.ITEM.get(new ResourceLocation(resource_name.toLowerCase(Locale.ENGLISH)));
+			Item resourceItem = BuiltInRegistries.ITEM.get(ResourceLocation.parse(resource_name.toLowerCase(Locale.ENGLISH)));
 			ItemStack slotStack = itemFromBlockInventory(world, target, slot);
 			if (slotStack.getItem() == resourceItem || slotStack.getItem() == Blocks.AIR.asItem()) {
 				int availableItems = getBlockInventorySlotStackLimit(world, target, slot) - slotStack.getCount();

@@ -13,7 +13,7 @@ authors="ItMeCasey"
 [[dependencies.skyblock_resources]]
     modId="forge"
     mandatory=true
-    versionRange="[47.0.0,)"
+    versionRange="[47.3.19,)"
     ordering="AFTER"
     side="BOTH"
 

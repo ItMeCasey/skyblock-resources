@@ -23,7 +23,7 @@ public class DiamondGeneratorOnTickUpdateProcedure {
 				setBlockNumber(world, pos, "timer", getBlockNumber(world, pos, "timer") + 1);
 			} else {
 				setBlockNumber(world, pos, "timer", 0);
-				Item resourceItem = BuiltInRegistries.ITEM.get(new ResourceLocation(getBlockString(world, pos, "resource_name").toLowerCase(Locale.ENGLISH)));
+				Item resourceItem = BuiltInRegistries.ITEM.get(ResourceLocation.parse(getBlockString(world, pos, "resource_name").toLowerCase(Locale.ENGLISH)));
 				insertItem(world, pos, resourceItem, (int) getBlockNumber(world, pos, "count"));
 			}
 		}

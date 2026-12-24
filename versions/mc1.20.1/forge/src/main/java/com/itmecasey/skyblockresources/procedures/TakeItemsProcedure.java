@@ -51,7 +51,7 @@ public class TakeItemsProcedure {
 	private static void playPickupSound(LevelAccessor world, double x, double y, double z, BlockPos pos) {
 		if (!(world instanceof Level level))
 			return;
-		SoundEvent sound = BuiltInRegistries.SOUND_EVENT.get(new ResourceLocation("entity.item.pickup"));
+		SoundEvent sound = BuiltInRegistries.SOUND_EVENT.get(ResourceLocation.parse("entity.item.pickup"));
 		if (level.isClientSide())
 			level.playLocalSound(x, y, z, sound, SoundSource.NEUTRAL, 1, 1, false);
 		else

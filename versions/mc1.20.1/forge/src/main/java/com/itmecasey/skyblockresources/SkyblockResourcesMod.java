@@ -12,7 +12,6 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.util.thread.SidedThreadGroups;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -55,17 +54,17 @@ public class SkyblockResourcesMod {
 	public static final String MODID = "skyblock_resources";
 
 	private static final String PROTOCOL_VERSION = "1";
-	public static final SimpleChannel PACKET_HANDLER = NetworkRegistry.newSimpleChannel(new ResourceLocation(MODID, MODID), () -> PROTOCOL_VERSION, PROTOCOL_VERSION::equals, PROTOCOL_VERSION::equals);
+	public static final SimpleChannel PACKET_HANDLER = NetworkRegistry.newSimpleChannel(ResourceLocation.fromNamespaceAndPath(MODID, MODID), () -> PROTOCOL_VERSION, PROTOCOL_VERSION::equals, PROTOCOL_VERSION::equals);
 	private static int messageID = 0;
 	private static final Queue<IntObjectPair<Runnable>> workToBeScheduled = new ConcurrentLinkedQueue<>();
 	private static final PriorityQueue<TickTask> workQueue = new PriorityQueue<>(Comparator.comparingInt(TickTask::getTick));
 	private static Object minecraft;
 	private static MethodHandle playerHandle;
 
-	public SkyblockResourcesMod() {
+	public SkyblockResourcesMod(FMLJavaModLoadingContext context) {
 		com.itmecasey.skyblockresources.script.ModJsBridge.install();
 		MinecraftForge.EVENT_BUS.register(this);
-		IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+		IEventBus modEventBus = context.getModEventBus();
 		modEventBus.addListener(SkyblockResourcesModVariables::init);
 		SkyblockResourcesModBlocks.REGISTRY.register(modEventBus);
 		SkyblockResourcesModBlockEntities.REGISTRY.register(modEventBus);
@@ -73,7 +72,7 @@ public class SkyblockResourcesMod {
 		SkyblockResourcesModTabs.REGISTRY.register(modEventBus);
 		SkyblockResourcesModRecipeTypes.RECIPE_TYPES.register(modEventBus);
 		SkyblockResourcesModRecipeTypes.RECIPE_SERIALIZER.register(modEventBus);
-		ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, ConfigurationConfiguration.SPEC, "skyblock_resources.toml");
+		context.registerConfig(ModConfig.Type.COMMON, ConfigurationConfiguration.SPEC, "skyblock_resources.toml");
 	}
 
 	public static <T> void addNetworkMessage(Class<T> messageType, BiConsumer<T, FriendlyByteBuf> encoder, Function<FriendlyByteBuf, T> decoder, BiConsumer<T, Supplier<NetworkEvent.Context>> messageConsumer) {

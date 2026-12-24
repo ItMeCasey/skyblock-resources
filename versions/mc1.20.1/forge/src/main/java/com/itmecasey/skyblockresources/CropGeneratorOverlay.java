@@ -53,7 +53,7 @@ public class CropGeneratorOverlay {
 		if (TARGET_BLOCKS == null) {
 			java.util.Set<net.minecraft.world.level.block.Block> set = new HashSet<>();
 			for (String bid : java.util.List.of("skyblock_resources:wooden_crop_generator", "skyblock_resources:stone_crop_generator", "skyblock_resources:iron_crop_generator", "skyblock_resources:diamond_crop_generator", "skyblock_resources:netherite_crop_generator")) {
-				var b = BuiltInRegistries.BLOCK.get(new ResourceLocation(bid));
+				var b = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(bid));
 				if (b != null)
 					set.add(b);
 			}
@@ -488,7 +488,7 @@ public class CropGeneratorOverlay {
 					float _growth = Math.max(0.0f, Math.min(1.0f, (float) ((Number) (0.85 * com.itmecasey.skyblockresources.machine.MachineHelpers.progress(world, BlockPos.containing(x, y, z)))).doubleValue()));
 					double _offsetY = ((Number) (-3)).doubleValue() / 16.0;
 					float _baseScale = (float) ((Number) 0.65).doubleValue();
-					ItemStack _cropStack = new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation(((nbtString(world, BlockPos.containing(x, y, z), "resource_name"))).toLowerCase(java.util.Locale.ENGLISH))));
+					ItemStack _cropStack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(((nbtString(world, BlockPos.containing(x, y, z), "resource_name"))).toLowerCase(java.util.Locale.ENGLISH))));
 					Item _cropItem = _cropStack.getItem();
 					BlockState _cropState = blockOverlayGetCachedCropResolution(_cropItem, () -> {
 						BlockState _resolved = null;
@@ -523,12 +523,12 @@ public class CropGeneratorOverlay {
 							if (_itemLoc != null) {
 								String _path = _itemLoc.getPath();
 								String _basePath = _path.endsWith("_seeds") ? _path.substring(0, _path.length() - 6) : _path.endsWith("_seed") ? _path.substring(0, _path.length() - 5) : _path;
-								var _block = BuiltInRegistries.BLOCK.get(new ResourceLocation(_itemLoc.getNamespace() + ":" + _basePath));
+								var _block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(_itemLoc.getNamespace() + ":" + _basePath));
 								if (_block == null || _block == net.minecraft.world.level.block.Blocks.AIR) {
-									_block = BuiltInRegistries.BLOCK.get(new ResourceLocation(_itemLoc.getNamespace() + ":" + _basePath + "_crop"));
+									_block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(_itemLoc.getNamespace() + ":" + _basePath + "_crop"));
 								}
 								if (_block == null || _block == net.minecraft.world.level.block.Blocks.AIR) {
-									_block = BuiltInRegistries.BLOCK.get(new ResourceLocation(_itemLoc.getNamespace() + ":" + _basePath + "_plant"));
+									_block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(_itemLoc.getNamespace() + ":" + _basePath + "_plant"));
 								}
 								if (_block != null && _block != net.minecraft.world.level.block.Blocks.AIR) {
 									_resolved = _block.defaultBlockState();
@@ -659,7 +659,7 @@ public class CropGeneratorOverlay {
 						Vec3 _position = true
 								? shapeBoundsPlacement(world.getBlockState(BlockPos.containing(x, y, z)), world, BlockPos.containing(x, y, z), _side, _placement, _scale, _scale, _padding)
 								: new Vec3(itemPlacementX(_placement, _scale) + placementOffsetX(_placement, _padding), itemPlacementY(_placement, _scale) + placementOffsetY(_placement, _padding), -0.501);
-						ItemStack _itemStack = new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation(((nbtString(world, BlockPos.containing(x, y, z), "resource_name"))).toLowerCase(java.util.Locale.ENGLISH))));
+						ItemStack _itemStack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(((nbtString(world, BlockPos.containing(x, y, z), "resource_name"))).toLowerCase(java.util.Locale.ENGLISH))));
 						
 						final ItemStack _itemStackToDraw = _itemStack;
 						int _light = net.minecraft.client.renderer.LevelRenderer.getLightColor(Minecraft.getInstance().level, net.minecraft.core.BlockPos.containing(x, y, z).relative(_side));
@@ -692,7 +692,7 @@ public class CropGeneratorOverlay {
 					float _growth = Math.max(0.0f, Math.min(1.0f, (float) ((Number) (0.85 * com.itmecasey.skyblockresources.machine.MachineHelpers.progress(world, BlockPos.containing(x, y, z)))).doubleValue()));
 					double _offsetY = ((Number) (-1)).doubleValue() / 16.0;
 					float _baseScale = (float) ((Number) 0.65).doubleValue();
-					ItemStack _cropStack = new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation(((nbtString(world, BlockPos.containing(x, y, z), "resource_name"))).toLowerCase(java.util.Locale.ENGLISH))));
+					ItemStack _cropStack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(((nbtString(world, BlockPos.containing(x, y, z), "resource_name"))).toLowerCase(java.util.Locale.ENGLISH))));
 					Item _cropItem = _cropStack.getItem();
 					BlockState _cropState = blockOverlayGetCachedCropResolution(_cropItem, () -> {
 						BlockState _resolved = null;
@@ -727,12 +727,12 @@ public class CropGeneratorOverlay {
 							if (_itemLoc != null) {
 								String _path = _itemLoc.getPath();
 								String _basePath = _path.endsWith("_seeds") ? _path.substring(0, _path.length() - 6) : _path.endsWith("_seed") ? _path.substring(0, _path.length() - 5) : _path;
-								var _block = BuiltInRegistries.BLOCK.get(new ResourceLocation(_itemLoc.getNamespace() + ":" + _basePath));
+								var _block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(_itemLoc.getNamespace() + ":" + _basePath));
 								if (_block == null || _block == net.minecraft.world.level.block.Blocks.AIR) {
-									_block = BuiltInRegistries.BLOCK.get(new ResourceLocation(_itemLoc.getNamespace() + ":" + _basePath + "_crop"));
+									_block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(_itemLoc.getNamespace() + ":" + _basePath + "_crop"));
 								}
 								if (_block == null || _block == net.minecraft.world.level.block.Blocks.AIR) {
-									_block = BuiltInRegistries.BLOCK.get(new ResourceLocation(_itemLoc.getNamespace() + ":" + _basePath + "_plant"));
+									_block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(_itemLoc.getNamespace() + ":" + _basePath + "_plant"));
 								}
 								if (_block != null && _block != net.minecraft.world.level.block.Blocks.AIR) {
 									_resolved = _block.defaultBlockState();
@@ -962,7 +962,7 @@ public class CropGeneratorOverlay {
 					int _g = Math.max(0, Math.min(255, Math.round(255.0f * (1.0f - _tintAlpha) + (float) _gTint * _tintAlpha)));
 					int _b = Math.max(0, Math.min(255, Math.round(255.0f * (1.0f - _tintAlpha) + (float) _bTint * _tintAlpha)));
 					int _a = (int) (Math.max(0.0f, Math.min(1.0f, (float) 1)) * 255.0f);
-					var _targetState = BuiltInRegistries.BLOCK.get(new ResourceLocation(((nbtString(world, BlockPos.containing(x, y, z), "soil_type"))).toLowerCase(java.util.Locale.ENGLISH))).defaultBlockState();
+					var _targetState = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(((nbtString(world, BlockPos.containing(x, y, z), "soil_type"))).toLowerCase(java.util.Locale.ENGLISH))).defaultBlockState();
 					if (!_targetState.isAir()) {
 					String _blockSideStr = "UP";
 					net.minecraft.core.BlockPos _targetPos = BlockPos.containing(x, y, z);
@@ -1046,7 +1046,7 @@ public class CropGeneratorOverlay {
 					int _g = Math.max(0, Math.min(255, Math.round(255.0f * (1.0f - _tintAlpha) + (float) _gTint * _tintAlpha)));
 					int _b = Math.max(0, Math.min(255, Math.round(255.0f * (1.0f - _tintAlpha) + (float) _bTint * _tintAlpha)));
 					int _a = (int) (Math.max(0.0f, Math.min(1.0f, (float) 1)) * 255.0f);
-					var _targetState = BuiltInRegistries.BLOCK.get(new ResourceLocation(((nbtString(world, BlockPos.containing(x, y, z), "soil_type"))).toLowerCase(java.util.Locale.ENGLISH))).defaultBlockState();
+					var _targetState = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(((nbtString(world, BlockPos.containing(x, y, z), "soil_type"))).toLowerCase(java.util.Locale.ENGLISH))).defaultBlockState();
 					if (!_targetState.isAir()) {
 					String _blockSideStr = "UP";
 					net.minecraft.core.BlockPos _targetPos = BlockPos.containing(x, y, z);

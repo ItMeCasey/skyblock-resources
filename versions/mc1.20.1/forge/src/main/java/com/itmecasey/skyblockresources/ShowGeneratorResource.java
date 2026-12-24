@@ -43,7 +43,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 @EventBusSubscriber(value = Dist.CLIENT)
 public class ShowGeneratorResource {
-	private static final ResourceLocation OUTPUT_HIGHLIGHT_TEXTURE = new ResourceLocation("skyblock_resources", "textures/misc/output_highlight.png");
+	private static final ResourceLocation OUTPUT_HIGHLIGHT_TEXTURE = ResourceLocation.fromNamespaceAndPath("skyblock_resources", "textures/misc/output_highlight.png");
 	private static final int OUTPUT_HIGHLIGHT_R = 38;
 	private static final int OUTPUT_HIGHLIGHT_G = 128;
 	private static final int OUTPUT_HIGHLIGHT_B = 255;
@@ -65,7 +65,7 @@ public class ShowGeneratorResource {
 		if (TARGET_BLOCKS == null) {
 			java.util.Set<net.minecraft.world.level.block.Block> set = new HashSet<>();
 			for (String bid : java.util.List.of("skyblock_resources:wooden_generator", "skyblock_resources:stone_generator", "skyblock_resources:iron_generator", "skyblock_resources:diamond_generator", "skyblock_resources:netherite_generator")) {
-				var b = BuiltInRegistries.BLOCK.get(new ResourceLocation(bid));
+				var b = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(bid));
 				if (b != null)
 					set.add(b);
 			}
@@ -387,7 +387,7 @@ public class ShowGeneratorResource {
 						_poseStack.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(_rotZ));
 					_poseStack.scale(_scale, _scale, _scale);
 					
-					final ItemStack _itemStackToDraw = new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation(((nbtString(world, BlockPos.containing(x, y, z), "resource_name"))).toLowerCase(java.util.Locale.ENGLISH))));
+					final ItemStack _itemStackToDraw = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(((nbtString(world, BlockPos.containing(x, y, z), "resource_name"))).toLowerCase(java.util.Locale.ENGLISH))));
 					OverlayRender.submitItem(_poseStack, _itemStackToDraw, net.minecraft.client.renderer.LevelRenderer.getLightColor(Minecraft.getInstance().level, net.minecraft.core.BlockPos.containing(x, y, z)), OverlayTexture.NO_OVERLAY);
 					_poseStack.popPose();
 				}
@@ -416,7 +416,7 @@ public class ShowGeneratorResource {
 						_poseStack.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(_rotZ));
 					_poseStack.scale(_scale, _scale, _scale);
 					
-					final ItemStack _itemStackToDraw = new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation(((nbtString(world, BlockPos.containing(x, y, z), "resource_name"))).toLowerCase(java.util.Locale.ENGLISH))));
+					final ItemStack _itemStackToDraw = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(((nbtString(world, BlockPos.containing(x, y, z), "resource_name"))).toLowerCase(java.util.Locale.ENGLISH))));
 					OverlayRender.submitItem(_poseStack, _itemStackToDraw, net.minecraft.client.renderer.LevelRenderer.getLightColor(Minecraft.getInstance().level, net.minecraft.core.BlockPos.containing(x, y, z)), OverlayTexture.NO_OVERLAY);
 					_poseStack.popPose();
 				}

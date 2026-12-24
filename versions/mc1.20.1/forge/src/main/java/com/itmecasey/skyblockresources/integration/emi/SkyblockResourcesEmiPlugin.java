@@ -51,7 +51,7 @@ public class SkyblockResourcesEmiPlugin implements EmiPlugin {
 		private final ViewerCards.Kind kind;
 
 		KindCategory(ViewerCards.Kind kind) {
-			super(new ResourceLocation("skyblock_resources", kind.path()), EmiStack.of(kind.stations().get(0)));
+			super(ResourceLocation.fromNamespaceAndPath("skyblock_resources", kind.path()), EmiStack.of(kind.stations().get(0)));
 			this.kind = kind;
 		}
 
@@ -70,7 +70,7 @@ public class SkyblockResourcesEmiPlugin implements EmiPlugin {
 		private final ViewerCards.Card card;
 
 		CardRecipe(EmiRecipeCategory category, ViewerCards.Card card) {
-			super(category, new ResourceLocation(card.id()), card.kind() == ViewerCards.Kind.SOIL ? 150 : 12 + card.kind().inputs() * SLOT + 28 + (card.kind() == ViewerCards.Kind.RESOURCE ? 1 : ViewerCards.DROP_SLOTS) * SLOT,
+			super(category, ResourceLocation.parse(card.id()), card.kind() == ViewerCards.Kind.SOIL ? 150 : 12 + card.kind().inputs() * SLOT + 28 + (card.kind() == ViewerCards.Kind.RESOURCE ? 1 : ViewerCards.DROP_SLOTS) * SLOT,
 					card.kind() == ViewerCards.Kind.SOIL ? 40 : 40);
 			this.card = card;
 			for (var stacks : card.inputs()) {

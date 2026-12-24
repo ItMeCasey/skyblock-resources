@@ -36,11 +36,11 @@ public class SkyblockResourcesKubeJSPlugin extends KubeJSPlugin {
 				NumberComponent.INT.key("max").optional(0),
 				NumberComponent.DOUBLE.key("chance").optional(1.0)).asArray().key("drops");
 
-		event.register(new ResourceLocation(MODID, "soil_type"),
+		event.register(ResourceLocation.fromNamespaceAndPath(MODID, "soil_type"),
 				new RecipeSchema(soil, speedBonus, growthMultiplier, bonusSeedChance).constructor(soil));
-		event.register(new ResourceLocation(MODID, "tree_drops"),
+		event.register(ResourceLocation.fromNamespaceAndPath(MODID, "tree_drops"),
 				new RecipeSchema(sapling, soil, generator, outputs, drops, duration).constructor(sapling, soil, generator, outputs, drops));
-		event.register(new ResourceLocation(MODID, "crop_drops"),
+		event.register(ResourceLocation.fromNamespaceAndPath(MODID, "crop_drops"),
 				new RecipeSchema(seed, soil, generator, outputs, drops, duration).constructor(seed, soil, generator, outputs, drops));
 	}
 }

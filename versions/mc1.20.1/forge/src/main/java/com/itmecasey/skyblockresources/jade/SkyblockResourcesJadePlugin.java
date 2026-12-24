@@ -27,7 +27,7 @@ import snownee.jade.api.config.IPluginConfig;
 @WailaPlugin
 public class SkyblockResourcesJadePlugin implements IWailaPlugin {
 
-    public static final ResourceLocation JADE_BLOCK_PROVIDER = new ResourceLocation("skyblock_resources", "jade_block_provider");
+    public static final ResourceLocation JADE_BLOCK_PROVIDER = ResourceLocation.fromNamespaceAndPath("skyblock_resources", "jade_block_provider");
 
     static {
         disableJadeTranslationCheck();
