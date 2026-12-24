@@ -6,6 +6,7 @@ import java.util.List;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
@@ -13,7 +14,6 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraftforge.network.ChannelBuilder;
-import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.SimpleChannel;
 
@@ -33,22 +33,14 @@ public final class ForgeNetwork {
 	/** Builds the channel. Forge wants channels made while mods load, so the mod constructor calls this. */
 	public static void register() {
 		channel = ChannelBuilder.named(Identifier.fromNamespaceAndPath(SkyblockResourcesMod.MODID, "main")).networkProtocolVersion(1).simpleChannel()
-				.messageBuilder(SkyblockResourcesModVariables.SavedDataSyncMessage.class, NetworkDirection.PLAY_TO_CLIENT)
-				.encoder(SkyblockResourcesModVariables.SavedDataSyncMessage::write)
-				.decoder(SkyblockResourcesModVariables.SavedDataSyncMessage::read)
-				.consumerMainThread((message, context) -> {
-					SkyblockResourcesModVariables.SavedDataSyncMessage.handleData(message);
-					context.setPacketHandled(true);
-				})
-				.add()
-				.messageBuilder(RecipeSyncMessage.class, NetworkDirection.PLAY_TO_CLIENT)
-				.encoder(RecipeSyncMessage::write)
-				.decoder(RecipeSyncMessage::read)
-				.consumerMainThread((message, context) -> {
-					SkyblockResourcesModRecipeTypes.RecipeSync.receive(message.recipes());
-					context.setPacketHandled(true);
-				})
-				.add();
+				.play()
+				.clientbound()
+				.addMain(SkyblockResourcesModVariables.SavedDataSyncMessage.class,
+						StreamCodec.ofMember(SkyblockResourcesModVariables.SavedDataSyncMessage::write, SkyblockResourcesModVariables.SavedDataSyncMessage::read),
+						(message, context) -> SkyblockResourcesModVariables.SavedDataSyncMessage.handleData(message))
+				.addMain(RecipeSyncMessage.class, StreamCodec.ofMember(RecipeSyncMessage::write, RecipeSyncMessage::read),
+						(message, context) -> SkyblockResourcesModRecipeTypes.RecipeSync.receive(message.recipes()))
+				.build();
 	}
 
 	public static void sendToPlayer(ServerPlayer player, Object message) {
