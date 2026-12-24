@@ -63,17 +63,17 @@ public final class HeadlessSelfTest {
 
 		// Checks for a mod run only when that mod is loaded; 1.20.1 NeoForge has no build of Croptopia or Mystical Agriculture.
 		if (ModList.get().isLoaded("croptopia")) {
-			List<ItemStack> fruit = listed(level, net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation("croptopia:apple_sapling")), true);
+			List<ItemStack> fruit = listed(level, net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.tryParse("croptopia:apple_sapling")), true);
 			passed &= check("croptopia apple sapling drops apples", contains(fruit, Items.APPLE), fruit);
 		} else
 			LOGGER.info("SELFTEST skipped: croptopia not loaded");
 		if (ModList.get().isLoaded("mysticalagriculture")) {
-			List<ItemStack> mystical = listed(level, net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation("mysticalagriculture:inferium_seeds")), false);
+			List<ItemStack> mystical = listed(level, net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.tryParse("mysticalagriculture:inferium_seeds")), false);
 			passed &= check("inferium seeds drop something", !mystical.isEmpty(), mystical);
 		} else
 			LOGGER.info("SELFTEST skipped: mysticalagriculture not loaded");
 		if (ModList.get().isLoaded("occultism")) {
-			List<ItemStack> otherworld = listed(level, net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation("occultism:otherworld_sapling")), true);
+			List<ItemStack> otherworld = listed(level, net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.tryParse("occultism:otherworld_sapling")), true);
 			passed &= check("occultism otherworld sapling drops something", !otherworld.isEmpty(), otherworld);
 		} else
 			LOGGER.info("SELFTEST skipped: occultism not loaded");
@@ -82,7 +82,7 @@ public final class HeadlessSelfTest {
 				LOGGER.info("SELFTEST skipped: {} (mod not loaded)", produce);
 				continue;
 			}
-			List<ItemStack> grown = listed(level, net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation(produce)), false);
+			List<ItemStack> grown = listed(level, net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.tryParse(produce)), false);
 			passed &= check(produce + " drops something", !grown.isEmpty(), grown);
 		}
 
@@ -183,7 +183,7 @@ public final class HeadlessSelfTest {
 		long emptyTrees = trees.stream().filter(r -> r.drops().isEmpty()).count();
 		long emptyCrops = crops.stream().filter(r -> r.drops().isEmpty()).count();
 		var resources = com.itmecasey.skyblockresources.recipe.RecipeUtils.getRecipes(level, com.itmecasey.skyblockresources.init.SkyblockResourcesModRecipeTypes.RESOURCEGENERATOR_TYPE.get());
-		boolean sandySoil = !ModList.get().isLoaded("natures_spirit") || resources.stream().anyMatch(r -> r.getItemStackResult("output").is(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(new net.minecraft.resources.ResourceLocation("natures_spirit:sandy_soil"))));
+		boolean sandySoil = !ModList.get().isLoaded("natures_spirit") || resources.stream().anyMatch(r -> r.getItemStackResult("output").is(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.tryParse("natures_spirit:sandy_soil"))));
 		LOGGER.info("SELFTEST resource recipes: {}, natures_spirit:sandy_soil present: {}", resources.size(), sandySoil);
 		boolean ok = !trees.isEmpty() && !crops.isEmpty() && emptyTrees == 0 && emptyCrops == 0 && sandySoil
 				&& trees.stream().noneMatch(r -> r.drops().stream().anyMatch(e -> e.item() == Items.AIR || e.maxCount() <= 0))
