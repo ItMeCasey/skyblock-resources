@@ -22,6 +22,14 @@
   "log_gate": {
     "expected": [
       {
+        "match": "^Parsing error loading custom advancement sophisticatedstorage:.*sophisticatedbackpacks:",
+        "reason": "Sophisticated Storage has unlocks for a backpack mod that is not in the self test"
+      },
+      {
+        "match": "^Invalid appendix info_book\\.evilcraft",
+        "reason": "EvilCraft's own book"
+      },
+      {
         "match": "^Parsing error loading recipe forbidden_arcanus:",
         "reason": "Forbidden and Arcanus ships recipes that do not load on their own; it is only in the self test"
       },
