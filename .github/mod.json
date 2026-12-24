@@ -22,6 +22,26 @@
   "log_gate": {
     "expected": [
       {
+        "match": "^Attempted to load class net\\.minecraft\\.client\\.gui\\.components\\.DebugScreenOverlay which is not present",
+        "reason": "a KubeJS mixin aimed at the client, logged while KubeJS prepares its mixins"
+      },
+      {
+        "match": "^Attempted to select a dependency jar for JarJar which was passed in as source: mezz_config",
+        "reason": "JEI's configuration library is loaded by the self test and inside JEI"
+      },
+      {
+        "match": "^Found data map file for non-existent data map type 'apothic_enchanting:",
+        "reason": "another mod's data for Apothic Enchanting, which is not in the self test"
+      },
+      {
+        "match": "^Recipe (forbidden_arcanus|minecraft):(clibano|essence_transform)/.* can't be placed due to empty ingredients",
+        "reason": "Forbidden and Arcanus' own recipe types"
+      },
+      {
+        "match": "^Mod .*rhino-.*\\.jar\\)? is using the deprecated 'lowcodefml' language loader",
+        "reason": "KubeJS' Rhino library"
+      },
+      {
         "match": "^The following entities have not registered to the RegisterSpawnPlacementsEvent",
         "reason": "another mod spawns Minecraft's allay without a placement rule"
       },
