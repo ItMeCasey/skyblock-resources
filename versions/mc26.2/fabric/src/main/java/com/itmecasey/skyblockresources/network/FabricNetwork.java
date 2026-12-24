@@ -71,7 +71,7 @@ public final class FabricNetwork {
 		}
 
 		// The serializer goes by name: Minecraft's own recipe codec sends its number, which Fabric does not keep the same on both sides.
-		@SuppressWarnings({"rawtypes", "unchecked"})
+		@SuppressWarnings({"rawtypes", "unchecked", "deprecation"})
 		public void write(RegistryFriendlyByteBuf buffer) {
 			buffer.writeVarInt(recipes.size());
 			for (RecipeHolder<?> holder : recipes) {
@@ -83,7 +83,7 @@ public final class FabricNetwork {
 		}
 
 		// The serializer goes by name: Minecraft's own recipe codec sends its number, which Fabric does not keep the same on both sides.
-		@SuppressWarnings({"rawtypes", "unchecked"})
+		@SuppressWarnings({"rawtypes", "unchecked", "deprecation"})
 		public static RecipeSyncPayload read(RegistryFriendlyByteBuf buffer) {
 			int count = buffer.readVarInt();
 			List<RecipeHolder<?>> recipes = new ArrayList<>(count);
