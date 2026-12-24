@@ -9,11 +9,11 @@ All notable changes to the **Skyblock Resources** mod will be documented in this
 - On Forge 1.21.1, the items, plants and text shown on generators were drawn in the wrong place when you looked around.
 - On Minecraft 26.1.2 to 26.4, the server logged a warning for every generator recipe of the mod.
 - The mod list showed an older version of the mod than the one installed.
+- An error in the log at startup on Minecraft 26.x about a model file with an invalid name.
 
 ### Changed
 - On Forge 26.1.2 to 26.4, the mod's messages use Forge's current network registration.
 - Replaced calls that Minecraft and the loaders have deprecated. On Minecraft 1.20.1, Forge 47.3.19 or later is needed, and on 26.4 Forge 67.0.3.
-- Fixed: an error in the log at startup on Minecraft 26.x about a model file with an invalid name.
 
 ## [2026.12.3] - 2026-12-20 (13 builds: Forge & NeoForge 1.20.1–26.4, Fabric 26.3)
 
