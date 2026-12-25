@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-24
+Updated: 2026-12-25
 Summary: Skyblock Resources 2026.12.3 is released (13 updated builds: Forge & NeoForge 1.20.1–26.4, Fabric 26.3), fixing missing tree animations on MC 26.3 (DataFixTypes.STRUCTURE) and moving SMWTI generator progress/label to Position.BODY for compact mode.
 Spend: none
 
@@ -103,5 +103,5 @@ Spend: none
 - [x] Crop soils tag, generator rendering on Forge 1.21.1, server log warnings, mod list version (w:2)
 - [x] Code review by an independent reviewer, findings fixed (w:1)
 - [x] Jar check and server start with the log read, on 18 builds (w:1)
-- [ ] Client start and joining a server with the log read, on 18 builds (w:2)
-- [ ] Released as 2026.12.4 (w:1)
+- [x] Client start and joining a server with the log read, on 18 builds (w:2)
+- [x] Released as 2026.12.4 (w:1)
